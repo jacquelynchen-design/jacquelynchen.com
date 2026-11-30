@@ -48,7 +48,7 @@ export default function ScootCaseStudy(){
   <p className="case-section-label">{sectionLabel(0)}</p>
   <div className="case-content">
    <h1 id="scoot-title">Scoot Career Portal</h1><p className="case-lead">{text.lead}</p>{figure('homepage')}<p>{text.intro}</p>
-   <CaseProjectDetails language={language}><ul className="project-team">{text.role.map(([name,role])=><li key={name}><strong>{name}</strong><br />{role}</li>)}{text.team.map(([name,role])=><li key={name}><strong>{name}</strong><br />{role}</li>)}</ul></CaseProjectDetails>
+   <CaseProjectDetails language={language}>{[text.role,text.team].map(group=><p key={group[0][0]}>{group.map(([name,value])=>`${name}${language==='fr'?' : ':': '}${value}`).join('\n')}</p>)}</CaseProjectDetails>
    <div className="case-block"><h2>{text.challengeTitle}</h2>{paragraphs(text.challenge)}</div>
   </div>
  </section>
