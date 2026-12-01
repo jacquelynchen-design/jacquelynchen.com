@@ -1,23 +1,26 @@
 'use client';
 import { CaseProjectDetails } from '@/components/case-project-details';
-import { CaseResults } from '@/components/case-results';
 import { useCaseSectionStack } from '@/components/case-section-stack';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Image from 'next/image';
 import { CaseStudyCta } from '@/components/case-study-cta';
+import { ImageGallery } from '@/components/image-gallery';
 import { usePortfolio } from '@/components/portfolio-shell';
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import en from '@/lib/scoot-en.json';
 import fr from '@/lib/scoot-fr.json';
-import { scootVisuals, galleryIds, sectionIds, type ScootVisualId } from '@/lib/scoot-visuals';
+import { scootFigures, scootGallery, sectionIds, type ScootFigureId } from '@/lib/scoot-visuals';
+
+// "**bold**" marks the phrases that are bold in Figma; a single line break stays a line break.
+const rich = (body: string): ReactNode[] => body.split('\n\n').map(paragraph => <p key={paragraph}>{paragraph.split(/\*\*([^*]+)\*\*/).map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : <Fragment key={index}>{part}</Fragment>)}</p>);
+const px = (value: number) => `${(value / 854) * 100}cqi`;
+
 export default function ScootCaseStudy(){
  useCaseSectionStack();
  const {language}=usePortfolio();
  const text=language==='fr'?fr:en;
  const [active,setActive]=useState<string>('overview');
- const [selection,setSelection]=useState<{ids:string[];index:number}|null>(null);
+ const [selected,setSelected]=useState<number|null>(null);
  const navRef=useRef<HTMLElement>(null);
- const thumbRefs=useRef<(HTMLButtonElement|null)[]>([]);
  useEffect(()=>{
   let frame=0;
   const update=()=>{frame=0;let next:string=sectionIds[0];for(const id of sectionIds){const section=document.getElementById(id);if(section&&section.getBoundingClientRect().top<=(navRef.current?.getBoundingClientRect().bottom??124)+1)next=id;}setActive(next);};
@@ -26,62 +29,63 @@ export default function ScootCaseStudy(){
   return()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onScroll);window.cancelAnimationFrame(frame);};
  },[]);
  useEffect(()=>{
-  const nav=navRef.current;const selected=nav?.querySelector<HTMLElement>(`[href="#${active}"]`);
-  if(nav&&selected)nav.scrollTo({left:selected.offsetLeft-(nav.clientWidth-selected.offsetWidth)/2,behavior:'instant'});
+  const nav=navRef.current;const current=nav?.querySelector<HTMLElement>(`[href="#${active}"]`);
+  if(nav&&current)nav.scrollTo({left:current.offsetLeft-(nav.clientWidth-current.offsetWidth)/2,behavior:'instant'});
  },[active]);
- useEffect(()=>{if(selection)thumbRefs.current[selection.index]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});},[selection]);
- const label=(id:string)=>text.visuals[id as keyof typeof text.visuals]??id;
- const caption=(id:string)=>text.captions[id as keyof typeof text.captions]??label(id);
- const visual=(id:string)=>{
-  const item=scootVisuals[id as ScootVisualId];
-  if(!item)return <span>{label(id)}</span>;
-  if(item.kind==='component')return <span className="scoot-stage is-component"><Image unoptimized src={item.src} width={item.width} height={item.height} alt={label(id)} loading="lazy" /></span>;
-  return <span className="scoot-stage is-pair"><span className="scoot-window"><Image unoptimized src={item.desktop} width={1440} height={1024} alt={`${label(id)} (desktop)`} loading="lazy" /></span><span className="scoot-phone"><Image unoptimized src={item.mobile} width={390} height={844} alt={`${label(id)} (mobile)`} loading="lazy" /></span></span>;
- };
- const open=(id:string,ids:string[]=galleryIds)=>setSelection({ids,index:ids.indexOf(id)});
- const paragraphs=(body:string)=>body.split('\n\n').map(p=><p key={p}>{p}</p>);
  const sectionLabel=(index:number)=>`${String(index+1).padStart(2,'0')} - ${text.sections[index]}`;
- const figure=(id:ScootVisualId,compact=false)=><figure className={`case-figure${compact?' scoot-compact-figure':''}`}><button className="case-visual has-image scoot-enlarge" onClick={()=>open(id)} aria-label={`${text.open}: ${label(id)}`}>{visual(id)}</button><figcaption>{caption(id)}</figcaption></figure>;
- return <><main id="main" className="case-main case-stack scoot-case" lang={language}>
+ const separator=language==='fr'?' : ':': ';
+ // Image preview pattern (Figma 650:1667): beige panel, devices on a stage, Body S caption inside the panel.
+ const figure=(id:ScootFigureId)=>{
+  const {height,gap,devices}=scootFigures[id];const copy=text.figures[id];
+  return <figure className="scoot-figure"><div className="scoot-figure-stage" style={{aspectRatio:`854 / ${height}`,gap:px(gap)}} role="img" aria-label={copy.alt}>
+   {devices.map(device=><span key={device.src} className={`scoot-device is-${device.kind}`} style={{width:px(device.box[0]),height:px(device.box[1]),'--object-position':device.position??'top'} as CSSProperties}><Image unoptimized src={device.src} width={device.width} height={device.height} alt="" loading="lazy" /></span>)}
+  </div><figcaption>{copy.caption}</figcaption></figure>;
+ };
+ const galleryItems=scootGallery.map((item,index)=>({...item,alt:text.gallery[index].alt,caption:text.gallery[index].caption}));
+ return <main id="main" className="case-main case-stack scoot-case" lang={language}>
  <nav ref={navRef} className="case-nav" aria-label={language==='fr'?'Sections de l’étude de cas':'Case-study sections'}>{sectionIds.map((id,index)=><a key={id} href={`#${id}`} aria-current={active===id?'location':undefined} onClick={()=>setActive(id)}>{sectionLabel(index)}</a>)}</nav>
  <section id="overview" className="case-section case-overview" tabIndex={-1} aria-labelledby="scoot-title">
   <p className="case-section-label">{sectionLabel(0)}</p>
   <div className="case-content">
-   <h1 id="scoot-title">Scoot Career Portal</h1><p className="case-lead">{text.lead}</p>{figure('homepage')}<p>{text.intro}</p>
-   <CaseProjectDetails language={language}>{[text.role,text.team].map(group=><p key={group[0][0]}>{group.map(([name,value])=>`${name}${language==='fr'?' : ':': '}${value}`).join('\n')}</p>)}</CaseProjectDetails>
-   <div className="case-block"><h2>{text.challengeTitle}</h2>{paragraphs(text.challenge)}</div>
+   <h1 id="scoot-title">Scoot Career Portal</h1>
+   <div className="case-block"><p className="case-lead">{text.lead}</p>{rich(text.intro)}
+    <CaseProjectDetails language={language}>{text.details.map(group=><p key={group[0][0]}>{group.map(([name,value])=>`${name}${separator}${value}`).join('\n')}</p>)}</CaseProjectDetails>
+    {figure('old-home')}{figure('homepage')}
+   </div>
   </div>
  </section>
- <section id="research" className="case-section" tabIndex={-1} aria-labelledby="research-title">
-  <p className="case-section-label">{sectionLabel(1)}</p><div className="case-content"><h2 id="research-title">{text.researchTitle}</h2><p>{text.researchIntro}</p>
+ <section id="research" className="case-section scoot-research" tabIndex={-1} aria-labelledby="research-title">
+  <p className="case-section-label">{sectionLabel(1)}</p><div className="case-content"><div className="case-block"><h2 id="research-title">{text.researchTitle}</h2>{rich(text.researchIntro)}
    <div className="scoot-personas">{text.personas.map(persona=><article className="scoot-persona" key={persona.id} aria-labelledby={`persona-${persona.id}`}>
-    <div className="persona-image"><Image unoptimized src={`/assets/scoot/${persona.id}.png`} width={408} height={360} alt={persona.alt} loading="lazy" /></div>
-    <h3 id={`persona-${persona.id}`}>{persona.title}</h3><p className="scoot-persona-question">{persona.question}</p><p>{persona.need}</p>
-   </article>)}</div>
-   <div className="case-block"><h3 className="scoot-decision-title">{text.finderTitle}</h3>{paragraphs(text.finder)}{figure('career-finder-old')}</div>
+    <h3 id={`persona-${persona.id}`}>{persona.title}</h3>
+    <div className="scoot-persona-image"><Image unoptimized src={`/assets/scoot/${persona.id}.png`} width={408} height={360} alt={persona.alt} loading="lazy" /></div>
+    <p className="scoot-persona-question">{persona.question}</p><p className="scoot-persona-need">{persona.need}</p>
+   </article>)}</div></div>
+   <div className="case-block"><h3>{text.finderTitle}</h3>{rich(text.finder)}{figure('career-finder-old')}</div>
   </div>
  </section>
  <section id="design" className="case-section" tabIndex={-1} aria-labelledby="design-title">
-  <p className="case-section-label">{sectionLabel(2)}</p><div className="case-content case-process">
-   <div className="case-block"><h2 id="design-title">{text.designTitle}</h2><p>{text.designIntro}</p></div>
-   {text.decisions.map((decision,index)=><div className="case-block" key={decision.title}><h3 className="scoot-decision-title">{decision.title}</h3>{paragraphs(decision.body)}
-    {index===0&&<>{figure('job-board')}{figure('job-description')}</>}
-    {index===1&&figure('skills-start')}
-    {index===2&&figure('skills-results')}
-   </div>)}
+  <p className="case-section-label">{sectionLabel(2)}</p><div className="case-content">
+   <h2 id="design-title">{text.designTitle}</h2>
+   <div className="case-block">{rich(text.designIntro)}<h3>{text.keywordTitle}</h3>{rich(text.keyword)}{figure('keyword-home')}{figure('job-board')}{figure('job-description')}</div>
+   <div className="case-block"><h3>{text.skillsTitle}</h3>{rich(text.skills)}{figure('skills-analysis')}</div>
+   <div className="case-block"><h3>{text.fiveTitle}</h3>{rich(text.five)}{figure('skills-five')}{figure('skills-matches')}</div>
   </div>
  </section>
  <section id="testing" className="case-section" tabIndex={-1} aria-labelledby="testing-title">
-  <p className="case-section-label">{sectionLabel(3)}</p><div className="case-content"><h2 id="testing-title">{text.testingTitle}</h2>{paragraphs(text.testing)}{figure('skills-callout')}</div>
+  <p className="case-section-label">{sectionLabel(3)}</p><div className="case-content"><h2 id="testing-title">{text.testingTitle}</h2>
+   <div className="case-block">{rich(text.testing)}{figure('sector')}{rich(text.callout)}{figure('skills-callout')}</div>
+  </div>
  </section>
  <section id="takeaways" className="case-section case-takeaways" tabIndex={-1} aria-labelledby="takeaways-title">
-  <p className="case-section-label">{sectionLabel(4)}</p><div className="case-content"><CaseResults project="scoot" language={language} titleId="takeaways-title" /><CaseStudyCta href="https://careers.flyscoot.com/" label={text.liveCta} newTabLabel={language==='fr'?'nouvel onglet':'opens in a new tab'} /></div>
+  <p className="case-section-label">{sectionLabel(4)}</p><div className="case-content"><h2 id="takeaways-title">{text.resultsTitle}</h2>
+   <div className="case-block">{text.results.map(([title,body])=><Fragment key={title}><h3>{title}</h3>{rich(body)}</Fragment>)}</div>
+   <div className="case-block"><h2>{text.galleryTitle}</h2>{rich(text.galleryIntro)}
+    <div className="scoot-gallery">{galleryItems.map((item,index)=><button type="button" key={item.id} className="scoot-gallery-thumb" style={{aspectRatio:`225 / ${item.thumb}`}} aria-label={`${text.open}: ${item.caption}`} onClick={()=>setSelected(index)}><Image unoptimized src={item.src} width={item.width} height={item.height} alt="" loading="lazy" /></button>)}</div>
+    <CaseStudyCta prefix={language==='fr'?'Curieux ? ':'Curious? '} href={text.liveCta} label={text.liveCta} newTabLabel={language==='fr'?'nouvel onglet':'opens in a new tab'} />
+   </div>
+  </div>
  </section>
- <Dialog open={selection!==null} onOpenChange={value=>{if(!value)setSelection(null);}}><DialogContent customLayout className="maps-gallery-dialog scoot-gallery-dialog" showCloseButton={false} onKeyDown={event=>{if(!selection)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();setSelection({...selection,index:(selection.index+(event.key==='ArrowRight'?1:-1)+selection.ids.length)%selection.ids.length});}}}>
- <div className="gallery-heading"><DialogTitle>{text.gallery}</DialogTitle><DialogClose className="gallery-close" aria-label={text.close}><Image unoptimized src="/assets/maps/close.svg" alt="" width="24" height="24" /></DialogClose></div>
- <DialogDescription className="sr-only">{text.galleryHelp}</DialogDescription>
- {selection&&<div className="gallery-body"><div className="gallery-stage" aria-live="polite"><figure className="gallery-selected"><div className="gallery-image">{visual(selection.ids[selection.index])}</div><figcaption>{caption(selection.ids[selection.index])}</figcaption></figure></div><div className="gallery-thumbnails" aria-label={text.gallery}>{selection.ids.map((id,index)=><button ref={element=>{thumbRefs.current[index]=element;}} key={id} className="gallery-thumbnail" aria-label={`${index+1}: ${label(id)}`} aria-pressed={selection.index===index} onClick={()=>setSelection({...selection,index})}>{visual(id)}</button>)}</div></div>}
- </DialogContent></Dialog>
- </main>
- </>;
+ <ImageGallery language={language} items={galleryItems} index={selected} onIndexChange={setSelected} onClose={()=>setSelected(null)} />
+ </main>;
 }

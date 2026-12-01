@@ -1,115 +1,56 @@
 {
-  "sections": [
-    "Overview",
-    "Research",
-    "Design",
-    "Testing",
-    "Results"
-  ],
+  "sections": ["Overview", "Research", "Design", "Testing", "Results"],
   "lead": "Helping people find their place at Scoot",
-  "intro": "A career portal for people who know the role they want, and those who don’t yet.",
-  "teamTitle": "Team",
-  "liveCta": "https://careers.flyscoot.com/",
-  "team": [
-    [
-      "Jacquelyn",
-      "Product designer"
-    ],
-    [
-      "Sharon",
-      "Project owner"
-    ],
-    [
-      "Monica",
-      "Business analyst"
-    ]
+  "intro": "The previous career portal and design brief assumed visitors already knew which sector they wanted. It provided a dropdown to select a sector, without any way to specify a role. Users’ feedback pointed out that it took time to narrow down the results to what they were looking for. The features could be better designed to cut down the time spent on what should be a simple search, and the visual design needed a refresh, as it no longer matched the current Scoot design system.\n\nThis project was to overhaul Scoot’s career portal. Scoot was growing fast and needed to refresh their career portal to attract new talent. I designed it end to end, within Scoot’s existing design system, adding components where it had gaps. This case study focuses on job search.",
+  "details": [
+    [["Role", "Sole product designer, end to end"], ["Duration", "6 months"]],
+    [["Jacquelyn", "Product designer"], ["Platforms", "Mobile and desktop"]]
   ],
-  "challengeTitle": "Not everyone arrives with a job title",
-  "challenge": "Scoot was growing fast and needed a career portal that could attract new talent. I designed it end to end, within Scoot’s existing design system, adding components where it had gaps.\n\nThe brief assumed visitors already knew which job they wanted. Interviews and data from the old portal said otherwise. Some searched for a specific role. Some wanted to know where their skills fit. Some were just curious about working at Scoot.\n\nI designed the homepage, job search, culture and brand values, internships and staff profiles. This case study focuses on job search.",
   "researchTitle": "Three audiences, three questions",
-  "researchIntro": "With extra hands from the team, we interviewed around 30 people. Their answers fell into three groups, each with a different question to answer before applying.",
+  "researchIntro": "With help from fellow designers at Scoot, we interviewed around 30 people. User research told us that the previous design was not meeting jobseekers’ needs. Potential flight crew candidates would skip anything related to office work. Some searched for a specific corporate role. Some wanted to know where their skills might fit, typically people early in their careers or those who wanted to switch careers.\n\nThe insights we distilled defined three distinct user groups, each with a different question to answer before applying.",
   "personas": [
-    {
-      "id": "flight-crew",
-      "title": "Flight crew candidates",
-      "alt": "Scoot illustration of a pilot and cabin crew member",
-      "question": "What does it take to join the crew?",
-      "need": "Clear recruitment steps, training requirements and a feel for team culture."
-    },
-    {
-      "id": "office-role",
-      "title": "Office-role candidates",
-      "alt": "Scoot illustration representing an office-role candidate",
-      "question": "Where does my experience fit?",
-      "need": "Departments, relevant roles and room to grow, especially when coming from another industry."
-    },
-    {
-      "id": "curious-visitor",
-      "title": "Curious visitors",
-      "alt": "Scoot illustration representing a curious visitor",
-      "question": "Is there anything here for me?",
-      "need": "An overview of roles, without choosing a job title first."
-    }
+    {"id": "flight-crew", "title": "Flight crew candidates", "alt": "Scoot illustration of a pilot and cabin crew member", "question": "“What does it take to join the crew?”", "need": "Those who are keen to join the flight crew need clear recruitment steps, training requirements and a feel for team culture."},
+    {"id": "office-role", "title": "Office-role candidates", "alt": "Scoot illustration representing an office-role candidate", "question": "“Where does my experience fit?”", "need": "People who are looking for their next job at Scoot and have a specific role in mind."},
+    {"id": "curious-visitor", "title": "Curious visitors", "alt": "Scoot illustration representing a curious visitor", "question": "“Is there anything here for me?”", "need": "Career switchers and people early in their careers, who are open to various job opportunities."}
   ],
-  "designTitle": "Search by role, or by skills",
-  "designIntro": "Most visitors were on their phones, so I designed mobile first, then adapted for desktop. Search has two routes: keywords for people who know their role, skills for people who don’t yet.",
-  "decisions": [
-    {
-      "title": "Keyword search",
-      "body": "For people who know their role. Keyword search sits at the top of the homepage. Results open on the job board, where filters for location, experience, department and employment type narrow the list.\n\nEach job description starts with a job outline: expiry date, level and skill tags. On mobile, the outline collapses so the description comes first."
-    },
-    {
-      "title": "Skills search",
-      "body": "For people who aren’t sure where they fit. Scoot hires for many entry-level roles and welcomes people who don’t yet know how their skills apply. Instead of a job title, they pick skills Scoot is looking for."
-    },
-    {
-      "title": "Why five skills",
-      "body": "Five core skills are enough to narrow down the options. It’s a search, not a CV, so there’s no need to list everything.\n\nEach job is tagged with up to five core skills too, so the two sets match directly. Skills combine like a boolean search."
-    },
-    {
-      "title": "Fewer dead ends",
-      "body": "Search understands related skills: typing “analysis” also suggests analytics skills. This cuts down searches that return few or no jobs."
-    }
+  "finderTitle": "The previous career finder in the job portal was not fulfilling the needs of our users",
+  "finder": "Management wanted to keep the old site’s career finders: two dropdowns, one for internships, one for full-time corporate roles. Feedback about this feature was collected over time during its existence: **users keen on internships didn’t find the internship finder useful.**\n\nThe internship finder let people pick an area of interest, which would lead users **to expect that a matching internship existed**. Unfortunately, that was not true. In my final delivery, this feature would be replaced by a dedicated internships page that lists the ones available.\n\nThe corporate role finder worked for people who already knew what they wanted. **However, this was not really the case for career switchers and juniors.** User research revealed that they could be open to different things.\n\nA sizeable share of Scoot’s roles suit entry-level and junior candidates, so this mattered. Our assumption: a skills search that brings up any relevant job could be more useful.",
+  "designTitle": "Creating the flexibility to search by role, or by skills",
+  "designIntro": "Searching for a job can follow two routes: searching by **keywords** for people with a role in mind, or searching by entering up to 5 **skills**.",
+  "keywordTitle": "Keyword search",
+  "keyword": "Users who know their role can search with keywords. Keyword search sits at the top of the homepage. Results open on the job board, where filters for location, experience, department and employment type narrow the list.\n\nEach job description starts with a job outline: expiry date, level and skill tags. On mobile, the outline collapses so the description comes first.",
+  "skillsTitle": "Skills search",
+  "skills": "For people who aren’t sure where they fit. Scoot hires for many entry-level roles and welcomes people who don’t yet know how their skills apply. Instead of a job title, they can search for a job by entering the skills relevant to what Scoot is looking for.",
+  "fiveTitle": "Users can input a max of 5 skills",
+  "five": "We found that five core skills are enough to narrow down the options. It’s a search, not a resume, so there’s no need for users to list every skill they have. Also, each job is tagged with up to five core skills.",
+  "testingTitle": "Testing the new career portal",
+  "testing": "I tested the skills search with 2 groups of 5 participants. Group 1 participants were more settled in their careers, and Group 2 were younger, early in their careers or looking to switch careers. I framed the tasks openly, so participants weren’t pushed towards a specific feature and could pick whichever route felt natural.\n\n**Group 1**\nGroup 1 participants were asked to look for their job at Scoot using the portal. They noted that if they knew which role to look for (e.g. their current role), they went straight to the keyword search: it was more prominent, so they felt inclined to use it. Business analysts, cabin crew and pilots didn’t spend much time exploring other pages and were able to complete the task quickly.\n\n**Group 2**\nThe other group took more time to explore pages like the internship page and the sector highlights section on the homepage. Some participants were actually cabin crew who wanted to switch to a corporate role within Scoot. They didn’t immediately notice the search by skills feature. Some started with the keyword search if they had an idea of the role they wanted. 3 users did use the skills matching feature, noting that it was useful to find an open opportunity.",
+  "callout": "To make the skills search easier to spot, I added a blue callout tag above the skills search button. It bounces three times when the page loads. I quickly retested this with another set of Group 2 participants: users said it was prominent and piqued their curiosity, prompting them to try it. **4 out of 5 users** clicked on the skills matching feature before exploring other options.",
+  "resultsTitle": "More ways to attract talent for a fast-growing company",
+  "results": [
+    ["Relevant search results and fewer dead ends", "The overhaul made sure to meet users’ expectations in their search and **reduced the number of empty results or closed doors**. Skill matching helped target user groups uncover job opportunities."],
+    ["Next iteration", "For the next iteration of designs, I would introduce a small section right on the homepage to promote the skills search feature.\n\nI would also introduce a section for job highlights. Certain roles are always open (for example, service staff and ground crew), and some tech roles could be urgently hiring."]
   ],
-  "testingTitle": "Testing the skills search",
-  "testing": "I tested the skills search with 5 participants. I framed the tasks openly, so participants weren’t pushed towards skills search and could pick whichever route felt natural.\n\nWhen participants wanted a flexible search, to see as many suitable jobs as possible without a specific keyword, they found skills search helpful.\n\nTo make it easier to spot, I added a blue callout tag above the skills search button. It bounces three times when the page loads, which piqued new users’ curiosity.",
-  "outcomeNote": "Post-launch performance metrics are not available for this case study.",
-  "gallery": "Scoot design gallery",
+  "galleryTitle": "View the main final delivery screens in full",
+  "galleryIntro": "The homepage, search results and job description pages, shown in full. Click on an image below to browse through the screens.",
+  "liveCta": "https://careers.flyscoot.com/",
   "open": "Enlarge image",
-  "close": "Close gallery",
-  "galleryHelp": "Choose a thumbnail or use the arrow keys to change images.",
-  "visuals": {
-    "homepage": "Scoot career portal homepage with keyword search and the skills search entry point",
-    "job-board": "Scoot job board with keyword results and filters",
-    "skills-start": "Skills search suggestions for “analysis”",
-    "skills-results": "Job results for five selected skills",
-    "career-finder-old": "The previous site’s two career finder dropdowns: interests for internships, expertise for corporate roles",
-    "skills-callout": "Blue “Let us recommend you a job!” tag above the “Click here to search jobs by skills” button",
-    "job-description": "Scoot job description with the job outline"
+  "figures": {
+    "old-home": {"alt": "The old Scoot career portal: the homepage and the job results page", "caption": "The old career portal homepage"},
+    "homepage": {"alt": "Scoot career portal homepage with keyword search and the skills search entry point", "caption": "The final delivery: keyword search at the top, skills search just below, on desktop and mobile."},
+    "career-finder-old": {"alt": "The old site’s two career finder dropdowns: interests for internships, expertise for corporate roles", "caption": "The old career finders: pick an interest for internships, or an expertise for corporate roles."},
+    "keyword-home": {"alt": "Keyword search at the top of the Scoot homepage, on desktop and mobile", "caption": "Keyword search sits at the top of the homepage."},
+    "job-board": {"alt": "Scoot job board with keyword results and filters, on desktop and mobile", "caption": "Keyword results open on the job board, with filters to narrow the list."},
+    "job-description": {"alt": "Scoot job description with the job outline, on desktop and two mobile states", "caption": "The job outline sits beside the description on desktop and collapses above it on mobile."},
+    "skills-analysis": {"alt": "Skills search suggestions for “analysis”, on desktop and mobile", "caption": "Typing “analysis” also suggests related analytics skills."},
+    "skills-five": {"alt": "Skills search with five skills selected and the maximum reached", "caption": "Users can add up to 5 skills to define their job search."},
+    "skills-matches": {"alt": "Job results for five selected skills, on desktop and mobile", "caption": "The results match jobs tagged with the same skills."},
+    "sector": {"alt": "Sector highlights on the Scoot homepage, on desktop and mobile", "caption": "Sector highlights"},
+    "skills-callout": {"alt": "Blue “Let us recommend you a job!” tag above the “Click here to search jobs by skills” button", "caption": "The callout tag bounces three times to draw attention to skills search."}
   },
-  "captions": {
-    "homepage": "Keyword search at the top, skills search just below, on desktop and mobile.",
-    "job-board": "Keyword results open on the job board, with filters to narrow the list.",
-    "skills-start": "Typing “analysis” also suggests related analytics skills.",
-    "skills-results": "Five skills is the limit. The results match jobs tagged with them.",
-    "career-finder-old": "The old career finders: pick an interest for internships, or an expertise for corporate roles.",
-    "skills-callout": "The callout tag bounces three times to draw attention to skills search.",
-    "job-description": "The job outline sits beside the description on desktop and collapses above it on mobile."
-  },
-  "role": [
-    [
-      "Role",
-      "Sole product designer, end to end"
-    ],
-    [
-      "Duration",
-      "6 months"
-    ],
-    [
-      "Platforms",
-      "Mobile and desktop"
-    ]
-  ],
-  "finderTitle": "The career finder wasn’t useful",
-  "finder": "Management wanted to keep the old site’s career finders: two dropdowns, one for internships, one for full-time corporate roles. We asked participants about them during research. The feedback was that they weren’t useful.\n\nThe internship finder let people pick an area of interest. That suggested a matching internship existed, when only a few might be open. I replaced it with a dedicated internships page that lists the ones available.\n\nThe corporate finder only worked if people already knew what they wanted. Career switchers and juniors often don’t. They’re open to different things, unlike candidates who are selective about the jobs they apply for.\n\nA sizeable share of Scoot’s roles suit entry-level and junior candidates, so this mattered. Our assumption: a skills search that brings up any relevant job would be more useful."
+  "gallery": [
+    {"id": "gallery-homepage", "caption": "Homepage", "alt": "The Scoot career portal homepage in full"},
+    {"id": "gallery-results", "caption": "Search results", "alt": "The Scoot job board with search results in full"},
+    {"id": "gallery-job-description", "caption": "Job description", "alt": "A Scoot job description page in full"}
+  ]
 }
