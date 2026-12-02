@@ -106,6 +106,7 @@ html[data-theme="dark"] .home-chip, .portfolio.night .home-chip { color:#fdfff4;
 /* Word line: fixed height so words of any length (and font) never move line 1. */
 .splash-stage { position:relative; align-self:stretch; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px 40px; min-height:1.1em; color:var(--splash-word); }
 .splash-word { display:block; white-space:nowrap; }
+.splash-word.splash-small { font-size:.8em; }   /* Homemade Apple runs large: 20% smaller (Jac) */
 .splash-word, .splash-to, .splash-dot, .splash-cta { -webkit-mask-size:12px 12px; mask-size:12px 12px; -webkit-mask-repeat:repeat; mask-repeat:repeat; }
 /* Figma button-L: 64px tall, 24px sides, Space Grotesk 32px, 32px arrow. */
 .splash .splash-cta { display:none; height:64px; min-height:64px; padding:8px 24px; gap:8px; font:500 32px/1.4 var(--label); letter-spacing:0; }

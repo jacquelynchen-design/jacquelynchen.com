@@ -20,7 +20,7 @@ const caslon = localFont({ src: '../app/fonts/AdobeCaslonPro-Italic.otf', weight
 const script = localFont({ src: '../app/fonts/DesMontilles-Regular.otf', weight: '400', display: 'swap' });
 
 const WORDS: [string, string?][] = [
- ['untangle', apple.className], ['reframe'], ['make it sexy', instrument.className], ['pivot'], ['pivot back'],
+ ['untangle', `${apple.className} splash-small`], ['reframe'], ['make it sexy', instrument.className], ['pivot'], ['pivot back'],
  ['Access Random Memories', script.className], ['test the hunch'], ['go through the tickets'], ['find edge cases'],
  ['deliver', caslon.className], ['start next monday'], ['ship it'],
 ];
