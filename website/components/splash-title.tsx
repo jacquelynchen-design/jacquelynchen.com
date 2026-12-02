@@ -25,13 +25,38 @@ const WORDS: [string, string?][] = [
  ['deliver', caslon.className], ['start next monday'], ['ship it'],
 ];
 const STEP = 500;    // ms each word is on screen, transitions included
-const SWAP = 260;    // ms for a cross-fade between two words
-const END = 520;     // ms for the closing move into "Product designer ready. Your move."
+const FADE = 90;     // ms for a dither out (and again for the dither in)
+const END = 520;     // ms for line 1 to slide to its new centre at the end
+const END_FADE = 260; // ms for the dithers during that closing move
 const LEAD = 350;    // ms before the first word arrives
 const MAIL = 'mailto:jacquelynchenwork@gmail.com';
 const EASE = 'cubic-bezier(.22,1,.36,1)';
-const OUT = [{ opacity: 1, filter: 'blur(0)', transform: 'translateY(0)' }, { opacity: 0, filter: 'blur(6px)', transform: 'translateY(-14px)' }];
-const IN = [{ opacity: 0, filter: 'blur(6px)', transform: 'translateY(14px)' }, { opacity: 1, filter: 'blur(0)', transform: 'translateY(0)' }];
+
+// 4×4 Bayer order: cell i lights up at step BAYER[i]. Frame k shows the k cells lit so far.
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const CELL = 3;   // px per dither cell
+const FRAMES = Array.from({ length: 17 }, (_, k) => {
+ const rects = BAYER.map((v, i) => v < k ? `<rect x="${(i % 4) * CELL}" y="${Math.floor(i / 4) * CELL}" width="${CELL}" height="${CELL}"/>` : '').join('');
+ return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${CELL * 4}" height="${CELL * 4}" shape-rendering="crispEdges">${rects}</svg>`)}")`;
+});
+const setMask = (el: HTMLElement, k: number) => {
+ if (k >= 16) { el.style.maskImage = el.style.webkitMaskImage = ''; el.style.visibility = ''; return; }
+ if (k <= 0) { el.style.visibility = 'hidden'; return; }
+ el.style.visibility = '';
+ el.style.maskImage = el.style.webkitMaskImage = FRAMES[k];
+};
+// Dither an element in (dir 1) or out (dir -1) over `ms`.
+const dither = (el: HTMLElement, dir: 1 | -1, ms: number, alive: () => boolean) => new Promise<void>(resolve => {
+ const t0 = performance.now();
+ const tick = (now: number) => {
+  if (!alive()) return resolve();
+  const p = Math.min(1, (now - t0) / ms);
+  setMask(el, Math.round((dir > 0 ? p : 1 - p) * 16));
+  if (p < 1) requestAnimationFrame(tick); else resolve();
+ };
+ setMask(el, dir > 0 ? 0 : 16);
+ requestAnimationFrame(tick);
+});
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 const whenVisible = () => new Promise<void>(resolve => {
@@ -39,17 +64,15 @@ const whenVisible = () => new Promise<void>(resolve => {
  const on = () => { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', on); resolve(); } };
  document.addEventListener('visibilitychange', on);
 });
-// Leave a copy of `el` where it is now (inside `box`, which is position:relative) and fade it out,
-// so the real element can change straight away and fade in underneath.
-const fadeOutCopy = (el: HTMLElement, box: HTMLElement, frames: Keyframe[], ms: number, shiftX = 0) => {
- if (!el.textContent) return;
+// Leave a copy of `el` where it is now (inside `box`, which is position:relative), so the real
+// element can change straight away while the copy dithers out.
+const copyInPlace = (el: HTMLElement, box: HTMLElement) => {
  const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
  const copyEl = el.cloneNode(true) as HTMLElement;
  copyEl.removeAttribute('id'); copyEl.classList.add('splash-ghost');
- Object.assign(copyEl.style, { position: 'absolute', left: `${r.left - b.left}px`, top: `${r.top - b.top}px`, width: `${r.width}px`, margin: '0', pointerEvents: 'none', display: 'block' });
+ Object.assign(copyEl.style, { position: 'absolute', left: `${r.left - b.left}px`, top: `${r.top - b.top}px`, width: `${r.width}px`, margin: '0', pointerEvents: 'none', display: 'inline-block' });
  box.append(copyEl);
- const keyed = shiftX ? frames.map((f, i) => ({ ...f, transform: `translateX(${i ? shiftX : 0}px) ${f.transform ?? ''}` })) : frames;
- copyEl.animate(keyed, { duration: ms, easing: EASE, fill: 'forwards' }).finished.then(() => copyEl.remove(), () => copyEl.remove());
+ return copyEl;
 };
 
 export function SplashTitle() {
@@ -73,40 +96,41 @@ export function SplashTitle() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { showFinal(); setDone(true); return; }
 
   setDone(false); word.textContent = ''; word.className = 'splash-word'; to.style.display = ''; dot.style.display = ''; cta.style.display = '';
+  [word, to, dot, cta].forEach(el => setMask(el, 16));
   (async () => {
    await whenVisible(); await document.fonts?.ready; await wait(LEAD);
+   const isAlive = () => alive;
    for (let i = 0; i < WORDS.length && alive; i++) {
     const t0 = performance.now();
-    fadeOutCopy(word, stage, OUT, SWAP * .8);
+    if (i > 0) await dither(word, -1, FADE, isAlive);
+    if (!alive) return;
     word.textContent = WORDS[i][0];
     word.className = `splash-word ${WORDS[i][1] ?? ''}`;
-    word.animate(IN, { duration: SWAP, easing: EASE });
+    await dither(word, 1, FADE, isAlive);
     await wait(Math.max(0, STEP - (performance.now() - t0)));
    }
    if (!alive) return;
    // Closing move, all at once: measure line 1's words, change the layout, then slide each word
-   // from where it was (FLIP) while "to" fades out where it stood and the full stop fades in.
+   // from where it was (FLIP) while "to" dithers out and the full stop dithers in. The last word
+   // dithers out where it stood while "Your move." and the button dither in.
    const pieces = Array.from(line.querySelectorAll<HTMLElement>('.splash-w'));
    const before = pieces.map(p => p.getBoundingClientRect());
-   const toBox = to.getBoundingClientRect(), readyBox = before[before.length - 1];
-   fadeOutCopy(word, stage, OUT, END * .8);
+   const lastWord = copyInPlace(word, stage), lastTo = copyInPlace(to, line);
    showFinal();
    const after = pieces.map(p => p.getBoundingClientRect());
    pieces.forEach((p, i) => {
     const dx = before[i].left - after[i].left, dy = before[i].top - after[i].top;
     if (dx || dy) p.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: END, easing: EASE });
    });
-   // "to" rides along with "ready" as it fades.
-   const ghostTo = to.cloneNode(true) as HTMLElement;
-   const lb = line.getBoundingClientRect();
-   Object.assign(ghostTo.style, { display: 'inline-block', position: 'absolute', left: `${toBox.left - lb.left}px`, top: `${toBox.top - lb.top}px`, pointerEvents: 'none' });
-   ghostTo.classList.add('splash-ghost'); line.append(ghostTo);
-   const rdx = after[after.length - 1].left - readyBox.left, rdy = after[after.length - 1].top - readyBox.top;
-   ghostTo.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translate(${rdx}px,${rdy}px)` }], { duration: END * .6, easing: EASE, fill: 'forwards' }).finished.then(() => ghostTo.remove(), () => ghostTo.remove());
-   dot.animate([{ opacity: 0 }, { opacity: 1 }], { duration: END, easing: 'ease-out' });
-   word.animate(IN, { duration: END, easing: EASE });
-   cta.animate(IN, { duration: END, easing: EASE });
-   await wait(END + 200);
+   // "to" rides along with "ready" while it dithers away.
+   const r = pieces.length - 1;
+   lastTo.animate([{ transform: 'none' }, { transform: `translate(${after[r].left - before[r].left}px,${after[r].top - before[r].top}px)` }], { duration: END, easing: EASE, fill: 'forwards' });
+   await Promise.all([
+    dither(lastWord, -1, END_FADE, isAlive), dither(lastTo, -1, END_FADE, isAlive),
+    dither(dot, 1, END_FADE, isAlive), dither(word, 1, END_FADE, isAlive), dither(cta, 1, END_FADE, isAlive),
+   ]);
+   lastWord.remove(); lastTo.remove();
+   await wait(END - END_FADE + 200);
    if (alive) setDone(true);
   })();
   return () => { alive = false; };

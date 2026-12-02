@@ -95,7 +95,7 @@ html[data-theme="dark"] .hero-title, .portfolio.night .hero-title { color:#fdfff
 html[data-theme="dark"] .home-chip, .portfolio.night .home-chip { color:#fdfff4; background:#090046; border-color:#2c009d; }
 
 /* Alternative hero (test): "Product designer ready to" + flashing words (components/splash-title.tsx, Figma 916:11851). */
-.splash { --splash-fs:88px; --splash-word:#282825; position:relative; display:flex; flex-direction:column; align-items:center; gap:40px; width:100%; text-align:center; }
+.splash { --splash-fs:88px; --splash-word:#282825; position:relative; display:flex; flex-direction:column; align-items:center; gap:0; width:100%; text-align:center; }
 .splash .splash-title, .splash-stage { font:400 var(--splash-fs)/1.1 var(--display); letter-spacing:0; }
 .splash .splash-title span { padding:0; margin:0; }
 .splash .splash-title .splash-line { display:block; white-space:normal; }
@@ -104,8 +104,9 @@ html[data-theme="dark"] .home-chip, .portfolio.night .home-chip { color:#fdfff4;
 .splash .splash-title .splash-to { display:inline-block; white-space:pre; }
 .splash .splash-title .splash-dot { display:none; }
 /* Word line: fixed height so words of any length (and font) never move line 1. */
-.splash-stage { position:relative; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px 40px; min-height:1.1em; color:var(--splash-word); }
+.splash-stage { position:relative; align-self:stretch; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px 40px; min-height:1.1em; color:var(--splash-word); }
 .splash-word { display:block; white-space:nowrap; }
+.splash-word, .splash-to, .splash-dot, .splash-cta { -webkit-mask-size:12px 12px; mask-size:12px 12px; -webkit-mask-repeat:repeat; mask-repeat:repeat; }
 /* Figma button-L: 64px tall, 24px sides, Space Grotesk 32px, 32px arrow. */
 .splash .splash-cta { display:none; height:64px; min-height:64px; padding:8px 24px; gap:8px; font:500 32px/1.4 var(--label); letter-spacing:0; }
 .splash .splash-cta .icon { width:32px; height:32px; }
@@ -120,7 +121,7 @@ html[data-theme="dark"] .splash .splash-cta, .portfolio.night .splash .splash-ct
 html[data-theme="dark"] .splash .splash-replay, .portfolio.night .splash .splash-replay { color:#e8e2ff; }
 @media (max-width:1100px) { .splash { --splash-fs:72px; } }
 @media (max-width:700px) {
- .splash { --splash-fs:min(48px, 12.3vw); gap:24px; }
+ .splash { --splash-fs:min(48px, 12.3vw); gap:0; }
  .splash-stage { min-height:calc(1.1em + 64px); align-content:center; }
  .splash-word { white-space:normal; text-wrap:balance; }
  .splash .splash-cta { height:48px; min-height:48px; padding:8px 16px; font-size:20px; }
