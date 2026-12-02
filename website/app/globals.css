@@ -78,6 +78,7 @@ h1 em { font-weight:400; font-style:italic; font-synthesis:none; }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
 
 @font-face { font-family:'New Spirit Condensed'; src:url('/fonts/NewSpiritCondensed-Regular.otf') format('opentype'); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family:'New Spirit Condensed'; src:url('/fonts/NewSpiritCondensed-Light.woff2') format('woff2'); font-style:normal; font-weight:300; font-display:swap; }
 .language { min-width:44px; min-height:44px; padding:8px; background:transparent; color:var(--ink); }
 .language:hover { background:var(--pink); }
 .night .desktop-nav .icon,.night .menu-toggle .icon,.night .project-action .icon,.night .mobile-nav .icon { filter:brightness(0) invert(1); }
@@ -579,7 +580,7 @@ html[data-theme="dark"] .site-header .menu-toggle .icon { filter:brightness(0) i
 
 /* Shared site-wide styles mapped onto the scale. */
 .portfolio .footer .email-link { font-size:var(--fs-h2); line-height:var(--lh-h2); }
-.case-content h2,.case-content .case-lead { font-size:var(--fs-h4); line-height:var(--lh-h4); }
+.case-content h2,.case-content .case-lead { font-size:var(--fs-h4); line-height:var(--lh-h4); font-weight:300; }
 .case-content > p:not(.case-note,.case-lead),.case-figure figcaption,.gallery-selected figcaption,.case-project-details-content :is(p,li,dd) { font-size:var(--fs-body-l); line-height:var(--lh-body); }
 
 /* Compact nav bar (Figma 780:11461 desktop, 780:11591 mobile): while scrolling down (is-scrolled, set in portfolio-shell; scrolling up restores it),
@@ -618,7 +619,7 @@ html[data-theme="dark"] .site-header .menu-toggle .icon { filter:brightness(0) i
 .project-navigation a:active,.portfolio.night .project-navigation a:active { background:var(--switch-press); }
 .project-navigation a:focus-visible { outline:2px solid currentColor; outline-offset:-6px; }
 /* 2026-11-19 update: names in Header 4, 48px arrows, 124px tall on desktop (content centred, 48px side padding). */
-.project-navigation a { padding:38px 48px; font:400 var(--fs-h4)/var(--lh-h4) var(--display); letter-spacing:.01em; }
+.project-navigation a { padding:38px 48px; font:300 var(--fs-h4)/var(--lh-h4) var(--display); letter-spacing:.01em; }
 .project-navigation img { width:48px; height:48px; }
 @media (max-width:1100px) { .project-navigation a { padding:32px; gap:16px; } }
 @media (max-width:700px) { .project-navigation a { padding:28px 16px; gap:8px; } .project-navigation img { width:28px; height:28px; } }

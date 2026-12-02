@@ -3,7 +3,7 @@
 .night .home { --home-rule:var(--line); }
 
 .home-intro { padding:80px var(--gutter); border-top:1px solid var(--line); }
-.home-intro .intro { max-width:1344px; margin:0 auto 80px; padding-inline:80px; font:400 var(--fs-h4)/var(--lh-h4) var(--display); letter-spacing:.01em; text-align:center; }
+.home-intro .intro { max-width:1344px; margin:0 auto 80px; padding-inline:80px; font:300 var(--fs-h4)/var(--lh-h4) var(--display); letter-spacing:.01em; text-align:center; }
 
 /* Selected work */
 .home-work { max-width:1344px; margin:0 auto; border-top:1px solid var(--home-rule); }
@@ -35,7 +35,7 @@
 .home-capability:nth-child(odd) { border-right:1px solid var(--home-rule); }
 .home-capability:nth-child(n+3) { border-top:1px solid var(--home-rule); }
 .home-capability:nth-child(-n+2) { justify-content:center; }
-.home-capability h2 { margin:0; font:400 var(--fs-h4)/var(--lh-h4) var(--display); letter-spacing:.01em; }
+.home-capability h2 { margin:0; font:300 var(--fs-h4)/var(--lh-h4) var(--display); letter-spacing:.01em; }
 .home-capability p { margin:0; font:400 var(--fs-body-l)/var(--lh-body) var(--body); }
 
 /* Tablet */
