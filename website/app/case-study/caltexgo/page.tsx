@@ -5,7 +5,7 @@ import { useCaseSectionStack } from '@/components/case-section-stack';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { usePortfolio } from '@/components/portfolio-shell';
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { ImageGallery } from '@/components/image-gallery';
 import content from '@/lib/caltexgo.json';
 import './caltexgo.css';
 const sectionIds=['overview','brief','exploration','guidelines','takeaways'];
@@ -17,7 +17,6 @@ export default function CaltexGoCaseStudy(){
  const [active,setActive]=useState<string>('overview');
  const [selection,setSelection]=useState<{ids:string[];index:number}|null>(null);
  const navRef=useRef<HTMLElement>(null);
- const thumbRefs=useRef<(HTMLButtonElement|null)[]>([]);
  useEffect(()=>{
   let frame=0;
   const update=()=>{frame=0;let next:string=sectionIds[0];for(const id of sectionIds){const section=document.getElementById(id);if(section&&section.getBoundingClientRect().top<=(navRef.current?.getBoundingClientRect().bottom??124)+1)next=id;}setActive(next);};
@@ -29,10 +28,10 @@ export default function CaltexGoCaseStudy(){
   const nav=navRef.current;const selected=nav?.querySelector<HTMLElement>(`[href="#${active}"]`);
   if(nav&&selected)nav.scrollTo({left:selected.offsetLeft-(nav.clientWidth-selected.offsetWidth)/2,behavior:'instant'});
  },[active]);
- useEffect(()=>{if(selection)thumbRefs.current[selection.index]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});},[selection]);
 
  const caption=(id:string)=>[...text.process,...text.guidelines].find(item=>item.image===id)?.caption??'CaltexGo';
  const visual=(id:string)=>{const board=['early','plus','go'].includes(id);return <Image unoptimized src={`/assets/caltexgo/${id}.png`} width={board?1500:800} height={board?875:450} alt={caption(id)} loading="lazy"/>;};
+ const galleryItems=(selection?.ids??[]).map(id=>({id,caption:caption(id),...(()=>{const board=['early','plus','go'].includes(id);return {src:`/assets/caltexgo/${id}.png`,width:board?1500:800,height:board?875:450,alt:caption(id)};})()}));
  const open=(id:string)=>setSelection({ids:galleryIds,index:galleryIds.indexOf(id)});
  const paragraphs=(body:string)=>body.split('\n\n').map(p=><p key={p}>{p}</p>);
  const figure=(id:string)=><figure className={`case-figure ${['clear','digital','effects'].includes(id)?'caltexgo-guideline':''}`}><button className="case-visual has-image" onClick={()=>open(id)} aria-label={`${language==='fr'?'Agrandir':'Enlarge'} : ${caption(id)}`}>{visual(id)}</button><figcaption>{caption(id)}</figcaption></figure>;
@@ -43,10 +42,6 @@ export default function CaltexGoCaseStudy(){
  <section id="exploration" className="case-section" tabIndex={-1} aria-labelledby="exploration-title"><p className="case-section-label">{text.labels[2]}</p><div className="case-content case-process">{text.process.map((item,index)=><div className="case-block" key={item.image}><h2 id={index===0?'exploration-title':undefined}>{item.title}</h2><p>{item.body}</p>{figure(item.image)}</div>)}</div></section>
  <section id="guidelines" className="case-section" tabIndex={-1} aria-labelledby="guidelines-title"><p className="case-section-label">{text.labels[3]}</p><div className="case-content"><h2 id="guidelines-title">{text.deliveryTitle}</h2><p>{text.delivery}</p>{text.guidelines.map(item=><div key={item.image}>{figure(item.image)}</div>)}</div></section>
  <section id="takeaways" className="case-section case-takeaways" tabIndex={-1} aria-labelledby="takeaways-title"><p className="case-section-label">{text.labels[4]}</p><div className="case-content"><CaseResults project="caltexgo" language={language} titleId="takeaways-title" /></div></section>
- <Dialog open={selection!==null} onOpenChange={value=>{if(!value)setSelection(null);}}><DialogContent customLayout className="maps-gallery-dialog caltexgo-gallery-dialog" showCloseButton={false} onKeyDown={event=>{if(!selection)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();setSelection({...selection,index:(selection.index+(event.key==='ArrowRight'?1:-1)+selection.ids.length)%selection.ids.length});}}}>
- <div className="gallery-heading"><DialogTitle>{language==='fr'?'Images du projet':'Project images'}</DialogTitle><DialogClose className="gallery-close" aria-label={language==='fr'?'Fermer':'Close'}><Image unoptimized src="/assets/maps/close.svg" alt="" width="24" height="24" /></DialogClose></div>
- <DialogDescription className="sr-only">{language==='fr'?'Utilisez les flèches pour parcourir les images et Échap pour fermer.':'Use the arrow keys to browse images and Escape to close.'}</DialogDescription>
- {selection&&<div className="gallery-body"><div className="gallery-stage" aria-live="polite"><figure className="gallery-selected"><div className="gallery-image">{visual(selection.ids[selection.index])}</div><figcaption>{caption(selection.ids[selection.index])}</figcaption></figure></div><div className="gallery-thumbnails" aria-label={language==='fr'?'Images du projet':'Project images'}>{selection.ids.map((id,index)=><button ref={element=>{thumbRefs.current[index]=element;}} key={id} className="gallery-thumbnail" aria-label={`${index+1}: ${caption(id)}`} aria-pressed={selection.index===index} onClick={()=>setSelection({...selection,index})}>{visual(id)}</button>)}</div></div>}
- </DialogContent></Dialog>
+ <ImageGallery language={language} items={galleryItems} index={selection?selection.index:null} onIndexChange={index=>setSelection(selection&&{...selection,index})} onClose={()=>setSelection(null)} />
  </main>;
 }

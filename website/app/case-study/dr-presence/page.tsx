@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { CaseProjectDetails } from '@/components/case-project-details';
 import { usePortfolio } from '@/components/portfolio-shell';
 import { drPresenceCopy } from '@/lib/dr-presence-copy';
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { ImageGallery } from '@/components/image-gallery';
 import './dr-presence.css';
 
 const sections = ['overview', 'audit', 'research', 'design', 'conclusion'] as const;
@@ -61,10 +61,6 @@ export default function DrPresenceCaseStudy() {
  const block = (key: keyof typeof t.blocks, extra = '') => <div className={`dr-block${extra}`}><h3>{t.blocks[key][0]}</h3><p>{t.blocks[key][1]}</p></div>;
  const galleryItems = dashboardSelected !== null ? dashboardScreens : visuals;
  const galleryIndex = dashboardSelected ?? selected;
- const move = (direction: number) => {
-  if (dashboardSelected !== null) setDashboardSelected((dashboardSelected + direction + dashboardScreens.length) % dashboardScreens.length);
-  else setSelected(current => current === null ? null : (current + direction + visuals.length) % visuals.length);
- };
 
  return <main id="main" className="case-main dr-presence-case" lang={language}>
   <nav ref={navRef} className="case-nav" aria-label={t.navLabel}>{sections.map((id, index) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={() => setActive(id)}>{sectionLabel(index)}</a>)}</nav>
@@ -130,12 +126,6 @@ export default function DrPresenceCaseStudy() {
    <div className="case-content dr-content-stack"><h2 id="dr-conclusion-title">{t.conclusionTitle}</h2><div className="dr-prose">{t.conclusion.map(p => <p key={p}>{p}</p>)}</div></div>
   </section>
 
-  <Dialog open={galleryIndex !== null} onOpenChange={open => { if (!open) { setSelected(null); setDashboardSelected(null); } }}>
-   <DialogContent customLayout className="maps-gallery-dialog dr-gallery-dialog" showCloseButton={false} onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); } }}>
-    <div className="gallery-heading"><DialogTitle>{t.gallery}</DialogTitle><DialogClose className="gallery-close" aria-label={t.close}><Image unoptimized src="/assets/maps/close.svg" width={24} height={24} alt="" /></DialogClose></div>
-    <DialogDescription className="sr-only">{t.galleryHelp}</DialogDescription>
-    {galleryIndex !== null && <><figure className="dr-gallery-figure">{dashboardSelected !== null ? <div className="dr-single-screen-gallery"><img className="dr-rounded-screen" src={assets + galleryItems[galleryIndex].src} width={414} height={868} alt={galleryItems[galleryIndex].alt} /></div> : <img src={assets + galleryItems[galleryIndex].src} alt={galleryItems[galleryIndex].alt} />}<figcaption>{galleryItems[galleryIndex].caption}</figcaption></figure><div className="dr-gallery-controls"><button type="button" className="action" onClick={() => move(-1)}>{t.previous}</button><span aria-live="polite">{galleryIndex + 1} / {galleryItems.length}</span><button type="button" className="action" onClick={() => move(1)}>{t.next}</button></div></>}
-   </DialogContent>
-  </Dialog>
+  <ImageGallery language={language} items={galleryItems.map((item, index) => ({ id: item.src, src: assets + item.src, width: dashboardSelected !== null ? 414 : index === 0 ? 2370 : 1947, height: dashboardSelected !== null ? 868 : 1449, alt: item.alt, caption: item.caption }))} index={galleryIndex} onIndexChange={index => dashboardSelected !== null ? setDashboardSelected(index) : setSelected(index)} onClose={() => { setSelected(null); setDashboardSelected(null); }} />
  </main>;
 }
