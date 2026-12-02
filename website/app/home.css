@@ -95,7 +95,7 @@ html[data-theme="dark"] .hero-title, .portfolio.night .hero-title { color:#fdfff
 html[data-theme="dark"] .home-chip, .portfolio.night .home-chip { color:#fdfff4; background:#090046; border-color:#2c009d; }
 
 /* Alternative hero (test): "Product designer ready to" + flashing words (components/splash-title.tsx, Figma 916:11851). */
-.splash { --splash-fs:88px; --splash-word:#282825; position:relative; display:flex; flex-direction:column; align-items:center; gap:0; width:100%; text-align:center; }
+.splash { --splash-fs:88px; --splash-word:#36362f; display:flex; flex-direction:column; align-items:center; gap:0; width:100%; text-align:center; }
 .splash .splash-title, .splash-stage { font:400 var(--splash-fs)/1.1 var(--display); letter-spacing:0; }
 .splash .splash-title span { padding:0; margin:0; }
 .splash .splash-title .splash-line { display:block; white-space:normal; }
@@ -109,23 +109,25 @@ html[data-theme="dark"] .home-chip, .portfolio.night .home-chip { color:#fdfff4;
 .splash-word.splash-small { font-size:.8em; }   /* Homemade Apple runs large: 20% smaller (Jac) */
 .splash-word.splash-big { font-size:1.15em; }    /* Adobe Caslon runs small: 15% bigger (Jac) */
 .splash-word, .splash-to, .splash-dot, .splash-cta { -webkit-mask-size:12px 12px; mask-size:12px 12px; -webkit-mask-repeat:repeat; mask-repeat:repeat; }
-/* Figma button-L: 64px tall, 24px sides, Space Grotesk 32px, 32px arrow. */
-.splash .splash-cta { display:none; height:64px; min-height:64px; padding:8px 24px; gap:8px; font:500 32px/1.4 var(--label); letter-spacing:0; }
-.splash .splash-cta .icon { width:32px; height:32px; }
-/* Replay: Figma ghost-button 916:11935, centred 28px under the final lines. */
-.splash-replay { position:absolute; top:100%; left:50%; translate:-50% 0; margin-top:28px; display:inline-flex; align-items:center; gap:4px; padding:8px; border-radius:8px; color:var(--ink); font:500 var(--fs-eyebrow)/1.4 var(--label); text-decoration:none; transition:background .2s; animation:splash-in .4s cubic-bezier(.22,1,.36,1); }
+/* Bottom row (Figma 917:11961, swapped by Jac): "Contact me" button-S + Replay ghost button, 16px apart, centred
+   near the bottom of the hero (row top at 631.5 of 720 on desktop). */
+.hero:has(.splash) { position:relative; }
+.splash-foot { position:absolute; left:50%; bottom:56px; translate:-50% 0; display:flex; align-items:center; gap:16px; }
+.splash-cta, .splash-replay { display:inline-flex; align-items:center; gap:4px; border-radius:8px; font:500 16px/1.4 var(--label); letter-spacing:0; text-decoration:none; white-space:nowrap; transition:background .2s; }
+.splash-cta { padding:4px 8px; background:var(--button-bg); color:var(--splash-word); }
+.splash-cta:hover { background:var(--button-hover); }
+.splash-replay { padding:8px; color:var(--ink); animation:splash-in .4s cubic-bezier(.22,1,.36,1); }
 .splash-replay:hover { background:color-mix(in srgb,var(--ink) 8%,transparent); }
 @keyframes splash-in { from { opacity:0; } }
-/* Dark mode (Figma 916:11856): line 1 #e8e2ff, words #fdfff4, button #e9e3ff with #14131f text. */
 html[data-theme="dark"] .splash, .portfolio.night .splash { --splash-word:#fdfff4; }
 html[data-theme="dark"] .splash .splash-title, .portfolio.night .splash .splash-title { color:#e8e2ff; }
 html[data-theme="dark"] .splash .splash-cta, .portfolio.night .splash .splash-cta { background-color:#e9e3ff; color:#14131f; }
+html[data-theme="dark"] .splash .splash-cta:hover, .portfolio.night .splash .splash-cta:hover { background-color:#d3caf1; }
 html[data-theme="dark"] .splash .splash-replay, .portfolio.night .splash .splash-replay { color:#e8e2ff; }
 @media (max-width:1100px) { .splash { --splash-fs:72px; } }
 @media (max-width:700px) {
  .splash { --splash-fs:min(48px, 12.3vw); gap:0; }
- .splash-stage { min-height:calc(1.1em + 64px); align-content:center; }
+ .splash-stage { min-height:2.2em; align-content:center; }
  .splash-word { white-space:normal; text-wrap:balance; }
- .splash .splash-cta { height:48px; min-height:48px; padding:8px 16px; font-size:20px; }
- .splash .splash-cta .icon { width:24px; height:24px; }
+ .splash-foot { bottom:32px; }
 }

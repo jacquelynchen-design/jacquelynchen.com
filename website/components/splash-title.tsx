@@ -107,12 +107,12 @@ export function SplashTitle() {
   const word = wordRef.current, to = toRef.current, dot = dotRef.current, cta = ctaRef.current, line = lineRef.current, stage = stageRef.current, splash = splashRef.current;
   if (!word || !to || !dot || !cta || !line || !stage || !splash) return;
   let alive = true;
-  const showFinal = () => { word.textContent = 'Your move.'; word.className = 'splash-word is-final'; word.style.translate = ''; cta.style.display = 'inline-flex'; to.style.display = 'none'; dot.style.display = 'inline'; };
+  const showFinal = () => { word.textContent = 'Your move.'; word.className = 'splash-word is-final'; word.style.translate = ''; to.style.display = 'none'; dot.style.display = 'inline'; };
   splash.querySelectorAll('.splash-ghost').forEach(n => n.remove());
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { showFinal(); setDone(true); return; }
 
-  setDone(false); word.textContent = ''; word.className = 'splash-word'; to.style.display = ''; dot.style.display = ''; cta.style.display = '';
-  [word, to, dot, cta].forEach(el => setMask(el, 16));
+  setDone(false); word.textContent = ''; word.className = 'splash-word'; to.style.display = ''; dot.style.display = '';
+  [word, to, dot].forEach(el => setMask(el, 16)); setMask(cta, 0);
   (async () => {
    await whenVisible();
    // Load every word's typeface up front, so swaps never flash a fallback or measure the wrong font.
@@ -167,8 +167,11 @@ export function SplashTitle() {
   </h1>
   <div ref={stageRef} className="splash-stage" lang="en">
    <span ref={wordRef} className="splash-word" aria-hidden="true" />
-   <a ref={ctaRef} className="action splash-cta" href={MAIL}>{copy[language].email} {icon('imgProperty1ArrowOutward')}</a>
   </div>
-  {done && <a href="#top" className="splash-replay" onClick={e => { e.preventDefault(); setRun(r => r + 1); }}>Replay <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg></a>}
+  {/* Figma 917:11961, order swapped by Jac: Contact me (button-S) + Replay (ghost), centred near the bottom of the hero. */}
+  <div className="splash-foot">
+   <a ref={ctaRef} className="splash-cta" href={MAIL}>{copy[language].contact} <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.4 18 5 16.6 14.6 7H6V5h12v12h-2V8.4Z"/></svg></a>
+   <a href="#top" className="splash-replay" aria-hidden={!done} tabIndex={done ? 0 : -1} style={{ visibility: done ? 'visible' : 'hidden' }} onClick={e => { e.preventDefault(); setRun(r => r + 1); }}>Replay <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg></a>
+  </div>
  </div>;
 }
