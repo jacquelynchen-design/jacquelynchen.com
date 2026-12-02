@@ -1,115 +1,56 @@
 {
-  "sections": [
-    "Présentation",
-    "Recherche",
-    "Conception",
-    "Tests",
-    "Résultats"
-  ],
+  "sections": ["Présentation", "Recherche", "Conception", "Tests", "Résultats"],
   "lead": "Aider chacun à trouver sa place chez Scoot",
-  "intro": "Un portail carrière pour ceux qui savent quel poste chercher, et pour ceux qui ne le savent pas encore.",
-  "teamTitle": "Équipe",
-  "liveCta": "https://careers.flyscoot.com/",
-  "team": [
-    [
-      "Jacquelyn",
-      "Product designer"
-    ],
-    [
-      "Sharon",
-      "Project owner"
-    ],
-    [
-      "Monica",
-      "Business analyst"
-    ]
+  "intro": "L’ancien portail carrière, comme le brief de départ, partait du principe que les visiteurs savaient déjà dans quel secteur ils voulaient travailler. Il proposait une liste déroulante pour choisir un secteur, sans aucun moyen de préciser un poste. Les retours des utilisateurs montraient qu’il fallait du temps pour affiner les résultats jusqu’à trouver ce qu’ils cherchaient. Les fonctionnalités pouvaient être mieux pensées pour raccourcir ce qui devrait être une recherche simple, et l’interface avait besoin d’un coup de neuf : elle ne correspondait plus au design system actuel de Scoot.\n\nL’objectif du projet était de refondre le portail carrière de Scoot. En pleine croissance, la compagnie avait besoin d’un portail modernisé pour attirer de nouveaux talents. Je l’ai conçu de bout en bout, dans le design system existant de Scoot, en ajoutant des composants là où il en manquait. Cette étude de cas se concentre sur la recherche d’offres.",
+  "details": [
+    [["Rôle", "seule product designer, de bout en bout"], ["Durée", "6 mois"]],
+    [["Jacquelyn", "product designer"], ["Plateformes", "mobile et desktop"]]
   ],
-  "challengeTitle": "Tout le monde n’arrive pas avec un intitulé de poste",
-  "challenge": "En pleine croissance, Scoot avait besoin d’un portail carrière capable d’attirer de nouveaux talents. Je l’ai conçu de bout en bout, dans le design system existant de Scoot, en ajoutant des composants là où il en manquait.\n\nLe brief partait du principe que les visiteurs savaient déjà quel poste chercher. Les entretiens et les données de l’ancien portail ont montré le contraire. Certains cherchaient un poste précis. D’autres voulaient savoir où leurs compétences pouvaient servir. D’autres encore étaient simplement curieux de travailler chez Scoot.\n\nJ’ai conçu la page d’accueil, la recherche d’offres, les pages culture et valeurs, stages et portraits de collaborateurs. Cette étude de cas se concentre sur la recherche d’offres.",
   "researchTitle": "Trois publics, trois questions",
-  "researchIntro": "Avec l’aide de l’équipe, nous avons interrogé une trentaine de personnes. Leurs réponses se répartissaient en trois groupes, chacun avec une question à résoudre avant de postuler.",
+  "researchIntro": "Avec l’aide d’autres designers de Scoot, nous avons interrogé une trentaine de personnes. La recherche utilisateur a montré que l’ancien portail ne répondait pas aux besoins des candidats. Les futurs membres d’équipage passaient tout ce qui concernait les postes de bureau. Certains cherchaient un poste précis au siège. D’autres voulaient savoir où leurs compétences pouvaient trouver leur place : souvent des personnes en début de carrière ou en reconversion.\n\nDe ces enseignements sont ressortis trois groupes d’utilisateurs bien distincts, chacun avec sa propre question avant de postuler.",
   "personas": [
-    {
-      "id": "flight-crew",
-      "title": "Les candidats aux métiers à bord",
-      "alt": "Illustration Scoot d’une pilote et d’un membre du personnel de cabine",
-      "question": "Que faut-il pour rejoindre l’équipage ?",
-      "need": "Des étapes de recrutement claires, les formations requises et un aperçu de la culture d’équipe."
-    },
-    {
-      "id": "office-role",
-      "title": "Les candidats aux fonctions de bureau",
-      "alt": "Illustration Scoot représentant une candidate aux fonctions de bureau",
-      "question": "Où mon expérience a-t-elle sa place ?",
-      "need": "Les départements, les postes pertinents et les perspectives d’évolution, surtout en venant d’un autre secteur."
-    },
-    {
-      "id": "curious-visitor",
-      "title": "Les visiteurs curieux",
-      "alt": "Illustration Scoot représentant un visiteur curieux",
-      "question": "Y a-t-il quelque chose pour moi ?",
-      "need": "Un aperçu des postes, sans devoir choisir un intitulé au préalable."
-    }
+    {"id": "flight-crew", "title": "Les candidats au personnel navigant", "alt": "Illustration Scoot d’une pilote et d’un membre du personnel de cabine", "question": "« Que faut-il pour rejoindre l’équipage ? »", "need": "Ceux qui veulent rejoindre le personnel navigant ont besoin d’étapes de recrutement claires, des formations requises et d’un aperçu de la culture d’équipe."},
+    {"id": "office-role", "title": "Les candidats aux postes de bureau", "alt": "Illustration Scoot représentant une candidate à un poste de bureau", "question": "« Où mon expérience a-t-elle sa place ? »", "need": "Des personnes qui cherchent leur prochain poste chez Scoot et savent déjà lequel."},
+    {"id": "curious-visitor", "title": "Les visiteurs curieux", "alt": "Illustration Scoot représentant un visiteur curieux", "question": "« Y a-t-il quelque chose pour moi ici ? »", "need": "Des personnes en reconversion ou en début de carrière, ouvertes à différentes opportunités."}
   ],
-  "designTitle": "Chercher par poste, ou par compétences",
-  "designIntro": "La plupart des visiteurs étaient sur leur téléphone : j’ai donc conçu d’abord pour le mobile, puis adapté à l’ordinateur. La recherche propose deux parcours : les mots-clés pour ceux qui connaissent leur poste, les compétences pour ceux qui ne le savent pas encore.",
-  "decisions": [
-    {
-      "title": "La recherche par mots-clés",
-      "body": "Pour ceux qui connaissent leur poste. La recherche par mots-clés est en haut de la page d’accueil. Les résultats s’ouvrent sur le tableau des offres, où des filtres par lieu, expérience, département et type de contrat affinent la liste.\n\nChaque offre commence par un résumé du poste : date d’expiration, niveau et compétences. Sur mobile, ce résumé se replie pour laisser la description en premier."
-    },
-    {
-      "title": "La recherche par compétences",
-      "body": "Pour ceux qui ne savent pas encore où ils ont leur place. Scoot recrute pour de nombreux postes débutants et accueille volontiers ceux qui ne savent pas encore à quoi leurs compétences peuvent servir. Plutôt qu’un intitulé, ils choisissent des compétences recherchées par Scoot."
-    },
-    {
-      "title": "Pourquoi cinq compétences",
-      "body": "Cinq compétences clés suffisent pour réduire les possibilités. C’est une recherche, pas un CV : inutile de tout lister.\n\nChaque offre est aussi associée à cinq compétences clés au maximum, ce qui permet de les faire correspondre directement. Les compétences se combinent comme dans une recherche booléenne."
-    },
-    {
-      "title": "Moins d’impasses",
-      "body": "La recherche comprend les compétences proches : taper « analysis » propose aussi des compétences en analytique. Cela limite les recherches qui ne renvoient que peu d’offres, voire aucune."
-    }
+  "finderTitle": "L’ancien outil d’orientation du portail ne répondait pas aux besoins des utilisateurs",
+  "finder": "La direction souhaitait conserver les deux outils d’orientation de l’ancien site : deux listes déroulantes, l’une pour les stages, l’autre pour les postes en CDI au siège. Les retours recueillis au fil du temps étaient clairs : **les candidats à un stage ne trouvaient pas l’outil dédié utile.**\n\nCet outil permettait de choisir un domaine d’intérêt, ce qui laissait croire **qu’un stage correspondant existait**. Ce n’était malheureusement pas le cas. Dans ma version finale, il a été remplacé par une page dédiée qui liste les stages réellement ouverts.\n\nL’outil pour les postes au siège fonctionnait pour ceux qui savaient déjà ce qu’ils voulaient. **Ce n’était pas vraiment le cas des personnes en reconversion et des profils juniors.** La recherche utilisateur a montré qu’ils pouvaient être ouverts à des postes très différents.\n\nUne part importante des postes chez Scoot convient aux profils débutants et juniors : la question était donc essentielle. Notre hypothèse : une recherche par compétences, qui fait remonter toutes les offres pertinentes, serait plus utile.",
+  "designTitle": "Pouvoir chercher par poste, ou par compétences",
+  "designIntro": "La recherche d’offres suit deux parcours : par **mots-clés**, pour ceux qui ont un poste en tête, ou en saisissant jusqu’à 5 **compétences**.",
+  "keywordTitle": "La recherche par mots-clés",
+  "keyword": "Ceux qui savent quel poste ils visent peuvent chercher par mots-clés. La recherche par mots-clés se trouve en haut de la page d’accueil. Les résultats s’ouvrent sur la liste des offres, où des filtres par lieu, expérience, service et type de contrat permettent d’affiner.\n\nChaque offre commence par un résumé du poste : date limite, niveau et compétences. Sur mobile, ce résumé se replie pour que la description passe en premier.",
+  "skillsTitle": "La recherche par compétences",
+  "skills": "Pour ceux qui ne savent pas encore où ils ont leur place. Scoot recrute sur de nombreux postes accessibles aux débutants et accueille volontiers des personnes qui ne savent pas encore comment valoriser leurs compétences. Au lieu d’un intitulé de poste, elles peuvent chercher une offre en saisissant les compétences recherchées par Scoot.",
+  "fiveTitle": "Jusqu’à 5 compétences",
+  "five": "Nous avons constaté que cinq compétences clés suffisent pour réduire le choix. C’est une recherche, pas un CV : inutile de lister tout ce que l’on sait faire. Chaque offre est d’ailleurs associée à cinq compétences clés au maximum.",
+  "testingTitle": "Tester le nouveau portail carrière",
+  "testing": "J’ai testé la recherche par compétences avec 2 groupes de 5 participants. Le groupe 1 réunissait des personnes plus établies dans leur carrière, le groupe 2 des profils plus jeunes, en début de carrière ou en reconversion. J’ai formulé les tâches de façon ouverte, pour ne pas orienter les participants vers une fonctionnalité en particulier et les laisser choisir le parcours qui leur semblait naturel.\n\n**Groupe 1**\nLes participants du groupe 1 devaient chercher leur poste chez Scoot sur le portail. Quand ils savaient quel poste chercher (leur poste actuel, par exemple), ils allaient directement à la recherche par mots-clés : plus visible, elle les incitait naturellement à l’utiliser. Analystes métier, personnel de cabine, pilotes : ils ont peu exploré les autres pages et ont terminé la tâche rapidement.\n\n**Groupe 2**\nL’autre groupe a pris plus de temps pour explorer des pages comme celle des stages ou la section des secteurs sur la page d’accueil. Certains participants faisaient partie du personnel de cabine et souhaitaient évoluer vers un poste au siège. Ils n’ont pas tout de suite remarqué la recherche par compétences. Certains ont commencé par les mots-clés quand ils avaient une idée du poste visé. 3 participants ont utilisé la recherche par compétences et l’ont trouvée utile pour découvrir une opportunité.",
+  "callout": "Pour rendre la recherche par compétences plus visible, j’ai ajouté une étiquette bleue au-dessus de son bouton. Elle rebondit trois fois au chargement de la page. Je l’ai rapidement retestée avec un nouveau groupe de profils du groupe 2 : les participants l’ont trouvée bien visible, elle a piqué leur curiosité et leur a donné envie d’essayer. **4 participants sur 5** ont cliqué sur la recherche par compétences avant d’explorer le reste.",
+  "resultsTitle": "Plus de moyens d’attirer des talents pour une compagnie en pleine croissance",
+  "results": [
+    ["Des résultats pertinents et moins d’impasses", "La refonte a permis de répondre aux attentes des utilisateurs dans leur recherche et de **réduire le nombre de résultats vides et d’impasses**. La recherche par compétences a aidé les publics visés à découvrir des offres."],
+    ["La prochaine itération", "Pour la prochaine itération, j’ajouterais une petite section directement sur la page d’accueil pour mettre en avant la recherche par compétences.\n\nJ’ajouterais aussi une section d’offres à la une. Certains postes sont ouverts en permanence (le personnel de service ou au sol, par exemple), et certains postes tech peuvent être à pourvoir en urgence."]
   ],
-  "testingTitle": "Tester la recherche par compétences",
-  "testing": "J’ai testé la recherche par compétences avec 5 participants. Les consignes étaient ouvertes, pour ne pas pousser les participants vers la recherche par compétences et les laisser choisir le parcours qui leur semblait naturel.\n\nQuand ils voulaient une recherche plus souple, pour voir un maximum d’offres adaptées sans mot-clé précis, les participants ont trouvé la recherche par compétences utile.\n\nPour la rendre plus visible, j’ai ajouté une étiquette bleue au-dessus du bouton de recherche par compétences. Elle rebondit trois fois au chargement de la page, ce qui a éveillé la curiosité des nouveaux utilisateurs.",
-  "outcomeNote": "Les indicateurs de performance après lancement ne sont pas disponibles pour cette étude de cas.",
-  "gallery": "Galerie des interfaces Scoot",
+  "galleryTitle": "Les écrans principaux de la version finale, en entier",
+  "galleryIntro": "La page d’accueil, les résultats de recherche et une offre d’emploi, en version complète. Cliquez sur une image ci-dessous pour parcourir les écrans.",
+  "liveCta": "https://careers.flyscoot.com/",
   "open": "Agrandir l’image",
-  "close": "Fermer la galerie",
-  "galleryHelp": "Choisissez une miniature ou utilisez les flèches du clavier pour changer d’image.",
-  "visuals": {
-    "homepage": "Page d’accueil du portail carrière Scoot avec la recherche par mots-clés et l’accès à la recherche par compétences",
-    "job-board": "Tableau des offres Scoot avec les résultats par mots-clés et les filtres",
-    "skills-start": "Suggestions de compétences pour « analysis »",
-    "skills-results": "Résultats pour cinq compétences sélectionnées",
-    "career-finder-old": "Les deux menus déroulants de l’ancien site : domaines d’intérêt pour les stages, expertise pour les postes au siège",
-    "skills-callout": "Étiquette bleue « Let us recommend you a job! » au-dessus du bouton « Click here to search jobs by skills »",
-    "job-description": "Offre d’emploi Scoot avec le résumé du poste"
+  "figures": {
+    "old-home": {"alt": "L’ancien portail carrière de Scoot : la page d’accueil et la page des résultats", "caption": "La page d’accueil de l’ancien portail carrière"},
+    "homepage": {"alt": "Page d’accueil du portail carrière de Scoot avec la recherche par mots-clés et l’accès à la recherche par compétences", "caption": "La version finale : la recherche par mots-clés en haut, la recherche par compétences juste en dessous, sur desktop et sur mobile."},
+    "career-finder-old": {"alt": "Les deux listes déroulantes de l’ancien site : domaines d’intérêt pour les stages, expertises pour les postes au siège", "caption": "Les anciens outils d’orientation : un domaine d’intérêt pour les stages, une expertise pour les postes au siège."},
+    "keyword-home": {"alt": "La recherche par mots-clés en haut de la page d’accueil de Scoot, sur desktop et sur mobile", "caption": "La recherche par mots-clés se trouve en haut de la page d’accueil."},
+    "job-board": {"alt": "Liste des offres Scoot avec les résultats et les filtres, sur desktop et sur mobile", "caption": "Les résultats s’ouvrent sur la liste des offres, avec des filtres pour affiner."},
+    "job-description": {"alt": "Offre d’emploi Scoot avec le résumé du poste, sur desktop et deux états mobiles", "caption": "Le résumé du poste se place à côté de la description sur desktop et se replie au-dessus sur mobile."},
+    "skills-analysis": {"alt": "Suggestions de compétences pour « analysis », sur desktop et sur mobile", "caption": "Saisir « analysis » suggère aussi des compétences proches liées à l’analyse."},
+    "skills-five": {"alt": "Recherche par compétences avec cinq compétences sélectionnées et la limite atteinte", "caption": "Jusqu’à 5 compétences pour définir sa recherche."},
+    "skills-matches": {"alt": "Offres correspondant aux cinq compétences choisies, sur desktop et sur mobile", "caption": "Les résultats affichent les offres associées aux mêmes compétences."},
+    "sector": {"alt": "Les secteurs mis en avant sur la page d’accueil de Scoot, sur desktop et sur mobile", "caption": "Les secteurs mis en avant"},
+    "skills-callout": {"alt": "Étiquette bleue « Let us recommend you a job! » au-dessus du bouton « Click here to search jobs by skills »", "caption": "L’étiquette rebondit trois fois pour attirer l’attention sur la recherche par compétences."}
   },
-  "captions": {
-    "homepage": "La recherche par mots-clés en haut, la recherche par compétences juste en dessous, sur ordinateur et sur mobile.",
-    "job-board": "Les résultats s’ouvrent sur le tableau des offres, avec des filtres pour affiner la liste.",
-    "skills-start": "Taper « analysis » propose aussi des compétences proches en analytique.",
-    "skills-results": "Cinq compétences au maximum. Les résultats correspondent aux offres qui y sont associées.",
-    "career-finder-old": "Les anciens outils : un domaine d’intérêt pour les stages, une expertise pour les postes au siège.",
-    "skills-callout": "L’étiquette rebondit trois fois pour attirer l’attention sur la recherche par compétences.",
-    "job-description": "Le résumé du poste accompagne la description sur ordinateur et se replie au-dessus sur mobile."
-  },
-  "role": [
-    [
-      "Rôle",
-      "Seule product designer, de bout en bout"
-    ],
-    [
-      "Durée",
-      "6 mois"
-    ],
-    [
-      "Supports",
-      "Mobile et ordinateur"
-    ]
-  ],
-  "finderTitle": "L’ancien outil n’était pas utile",
-  "finder": "La direction tenait à conserver les « career finders » de l’ancien site : deux menus déroulants, l’un pour les stages, l’autre pour les postes en CDI au siège. Nous avons interrogé les participants à leur sujet pendant la recherche. Leur avis : ils n’étaient pas utiles.\n\nPour les stages, on choisissait un domaine d’intérêt. Cela laissait penser qu’un stage correspondant existait, alors que seuls quelques-uns étaient parfois ouverts. Je l’ai remplacé par une page dédiée aux stages, qui liste ceux qui sont disponibles.\n\nPour les postes au siège, il fallait déjà savoir ce que l’on cherchait. Les personnes en reconversion et les juniors ne le savent pas toujours. Ils sont ouverts à différentes pistes, contrairement aux candidats qui choisissent précisément les offres auxquelles ils postulent.\n\nUne part importante des postes chez Scoot conviennent à des profils débutants ou juniors : l’enjeu était réel. Notre hypothèse : une recherche par compétences, qui fait remonter toutes les offres pertinentes, serait plus utile."
+  "gallery": [
+    {"id": "gallery-homepage", "caption": "Page d’accueil", "alt": "La page d’accueil du portail carrière de Scoot en entier"},
+    {"id": "gallery-results", "caption": "Résultats de recherche", "alt": "La liste des offres Scoot avec les résultats en entier"},
+    {"id": "gallery-job-description", "caption": "Offre d’emploi", "alt": "Une offre d’emploi Scoot en entier"}
+  ]
 }

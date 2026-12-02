@@ -11,11 +11,7 @@
   "roleTitle": "Mon rôle",
   "role": "Recherche et conception UX en phase initiale et intermédiaire de développement produit : entretiens utilisateurs, tests d’utilisabilité, design d’interaction, visualisation de données et interfaces iPadOS.",
   "teamTitle": "Équipe",
-  "team": [
-    "Sandra • responsable UX",
-    "Jacquelyn • recherche et stratégie de design — recherche et conception UX",
-    "Andrew • développement."
-  ],
+  "team": ["Sandra : responsable UX", "Jacquelyn : recherche et stratégie de design, recherche et conception UX", "Andrew : développement"],
   "challengeTitle": "Un scan n’est utile que si l’inspecteur peut l’interpréter",
   "challenge": "Imaginons un inspecteur chargé d’évaluer une partie d’un bâtiment historique présentant de possibles dommages structurels. Il effectue un scan sur place, analyse les mesures et s’appuie sur les résultats pour rédiger un rapport et recommander les prochaines étapes.\n\nNotre défi était de rendre des données techniques exploitables tout au long de ce parcours. Les inspecteurs devaient repérer un enrobage insuffisant, examiner les mesures douteuses et sélectionner les données pertinentes pour leurs rapports. L’interface devait aussi tenir compte des surfaces réelles, notamment des obstacles qui interrompent un scan.",
   "process": [

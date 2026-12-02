@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { CaseStudyCta } from '@/components/case-study-cta';
 import { usePortfolio } from '@/components/portfolio-shell';
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { ImageGallery } from '@/components/image-gallery';
 import en from '@/lib/pm8000-en.json';
 import fr from '@/lib/pm8000-fr.json';
 import visuals from '@/lib/pm8000-visuals.json';
@@ -61,10 +61,6 @@ export default function PM8000CaseStudy() {
     <button className="case-visual has-image pm8000-image" aria-label={`${text.open}: ${caption(id)}`} onClick={() => setSelected(id)}>{picture(id)}</button>
     <figcaption>{caption(id)}</figcaption>
   </figure>;
-  const changeImage = (direction: number) => setSelected(id => {
-    const index = visuals.findIndex(item => item.id === id);
-    return visuals[(index + direction + visuals.length) % visuals.length].id;
-  });
 
   return <><main id="main" className="case-main case-stack pm8000-case" lang={language}>
     <nav ref={navRef} className="case-nav" aria-label={language === 'fr' ? 'Sections de l’étude de cas' : 'Case-study sections'}>
@@ -78,7 +74,7 @@ export default function PM8000CaseStudy() {
         <figure className="case-figure case-movie-figure"><CaseMovie src="/assets/pm8000/pm8000-movie.mp4" poster="/assets/pm8000/pm8000-movie.webp" width={1194} height={834} label={language==='fr'?'Prototype de l’app PM8000 : comparaison des barres, vue du signal, statistiques, puis scan de surface avec carte thermique et distance de saut.':'PM8000 app prototype: comparing bars, the signal view, statistics, then an area scan with heat map and skip distance.'} /><figcaption>{language==='fr'?'De la ligne de scan aux statistiques, puis au scan de surface.':'From a line scan to statistics, then an area scan.'}</figcaption></figure>
         <p>{text.intro}</p>
         <figure className="case-figure"><div className="case-visual has-image pm8000-inspector"><div className="pm8000-inspector-crop">{picture(1, true)}</div></div><figcaption>{caption(1)}</figcaption></figure>
-        <CaseProjectDetails language={language}><dl className="pm8000-credits"><div><dt>{text.roleTitle}</dt><dd>{text.role}</dd></div><div><dt>{text.teamTitle}</dt>{text.team.map(member => <dd key={member}>{member}</dd>)}</div></dl></CaseProjectDetails>
+        <CaseProjectDetails language={language}><p>{`${text.roleTitle}${language==='fr'?' : ':': '}${text.role}`}</p><p>{text.team.join('\n')}</p></CaseProjectDetails>
       </div>
     </section>
     <section id="challenge" className="case-section" tabIndex={-1} aria-labelledby="challenge-title">
@@ -93,16 +89,7 @@ export default function PM8000CaseStudy() {
     <section id="reflections" className="case-section case-takeaways" tabIndex={-1} aria-labelledby="reflections-title">
       <p className="case-section-label">{sectionLabel(4)}</p><div className="case-content"><CaseResults project="pm8000" language={language} titleId="reflections-title" /><CaseStudyCta href="https://www.screeningeagle.com/en/products/profometer-pm8000-pro" label={language === 'fr' ? 'Voir le site du produit ici' : 'See the product website here'} newTabLabel={language === 'fr' ? 'nouvel onglet' : 'opens in a new tab'} /></div>
     </section>
-    <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}>
-      <DialogContent customLayout className="maps-gallery-dialog pm8000-dialog" showCloseButton={false} onKeyDown={event => {
-        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); changeImage(event.key === 'ArrowLeft' ? -1 : 1); }
-      }}>
-        <div className="gallery-heading"><DialogTitle>Profometer PM8000 Pro</DialogTitle><DialogClose className="gallery-close" aria-label={text.close}><Image unoptimized src="/assets/maps/close.svg" width={24} height={24} alt="" /></DialogClose></div>
-        <DialogDescription className="sr-only">{language === 'fr' ? 'Utilisez les boutons ou les flèches du clavier pour changer d’image.' : 'Use the buttons or keyboard arrow keys to change images.'}</DialogDescription>
-        {selected !== null && <figure className="pm8000-enlarged" aria-live="polite">{picture(selected, true)}<figcaption>{caption(selected)}</figcaption></figure>}
-        <div className="pm8000-gallery-controls"><button onClick={() => changeImage(-1)}>{text.previous}</button><button onClick={() => changeImage(1)}>{text.next}</button></div>
-      </DialogContent>
-    </Dialog>
+    <ImageGallery language={language} items={visuals.map(item => ({ id: String(item.id), src: item.src, width: item.width, height: item.height, alt: caption(item.id), caption: caption(item.id) }))} index={selected === null ? null : visuals.findIndex(item => item.id === selected)} onIndexChange={index => setSelected(visuals[index].id)} onClose={() => setSelected(null)} />
   </main>
  </>;
 }
