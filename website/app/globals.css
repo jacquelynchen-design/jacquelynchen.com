@@ -12,7 +12,7 @@ a { color:inherit; text-decoration:none; }
 button:focus-visible,a:focus-visible { outline:2px solid currentColor; outline-offset:5px; }
 ::selection { color:var(--ink); background:var(--mint); }
 .portfolio { background:var(--paper); color:var(--ink); }
-.portfolio.night, html[data-theme="dark"] { --paper:#171622; --ink:#e9e3ff; --line:#51486d; --pink:#3c3159; --button-ink:var(--paper); --muted:#ddd7ec; --soft:#292340; }
+.portfolio.night, html[data-theme="dark"] { --paper:#14131f; --ink:#e8e2ff; --line:#51486d; --pink:#3c3159; --button-ink:var(--paper); --muted:#d9d2f4; --soft:#24213e; }
 .site-header { position:fixed; top:0; left:0; z-index:10; display:flex; align-items:center; width:100%; min-height:70px; padding:13px 16px; border-bottom:1px solid var(--line); background:var(--paper); gap:16px; }
 .brand { display:flex; align-items:center; min-height:44px; margin-right:auto; }
 .brand img { width:185px; height:32px; }
@@ -342,10 +342,14 @@ html[data-theme="dark"] :is(.portfolio, .maps-gallery-dialog) :is(button:not(.th
 }
 
 /* Dark-mode buttons use the shared lavender palette. */
-.portfolio.night, html[data-theme="dark"] { --button-bg:#e9e3ff; --button-hover:#e0d8ff; --button-ink:#191738; }
+.portfolio.night, html[data-theme="dark"] { --button-bg:#e9e3ff; --button-hover:#d3caf1; --button-press:#beb1e7; --button-ink:#14131f; }
 html[data-theme="dark"] :is(.portfolio, .maps-gallery-dialog) :is(button, .action, .case-study-cta):not(.case-visual, .gallery-preview, .gallery-thumbnail, .language, .theme-button, .menu-toggle):not(:disabled):not([aria-disabled="true"]):not([data-disabled]) { background-color:var(--button-bg); color:var(--button-ink); }
 html[data-theme="dark"] :is(.portfolio, .maps-gallery-dialog) :is(button, .action, .case-study-cta):not(.case-visual, .gallery-preview, .gallery-thumbnail, .language, .theme-button, .menu-toggle):not(:disabled):not([aria-disabled="true"]):not([data-disabled]):hover { background-color:var(--button-hover); color:var(--button-ink); }
 html[data-theme="dark"] :is(.portfolio, .maps-gallery-dialog) :is(button:not(.theme-button, .menu-toggle) .icon, .gallery-close img, .case-study-cta img) { filter:url('/assets/dark-button-ink.svg#ink'); }
+/* Button tokens (Figma Colour tokens, 2026-12-02): clicked = light #fbc8ec, dark #beb1e7; text = Text/Button. */
+:root { --button-press:#fbc8ec; }
+html :is(.portfolio, .maps-gallery-dialog) :is(button, .action, .case-study-cta):not(.case-visual, .gallery-preview, .gallery-thumbnail, .language, .theme-button, .menu-toggle):not(:disabled):not([aria-disabled="true"]):not([data-disabled]):active { background-color:var(--button-press); color:var(--button-ink); }
+html[data-theme="dark"] :is(.portfolio, .maps-gallery-dialog) :is(button, .action, .case-study-cta):not(.case-visual, .gallery-preview, .gallery-thumbnail, .language, .theme-button, .menu-toggle):not(:disabled):not([aria-disabled="true"]):not([data-disabled]):active { background-color:var(--button-press); color:var(--button-ink); }
 
 /* Image frames are transparent across themes and interaction states. */
 html :is(.portfolio, .maps-gallery-dialog) :is(.case-visual, .gallery-preview, .gallery-thumbnail, .gallery-selected, .gallery-image, .persona-image),
@@ -354,8 +358,8 @@ html :is(.portfolio, .maps-gallery-dialog) :is(.case-visual, .gallery-preview, .
 /* Case-study anchor states from Figma, dark mode. */
 html[data-theme="dark"] .case-nav { background:var(--paper); border-bottom-color:var(--line); }
 html[data-theme="dark"] .case-nav a { background:var(--paper); color:#e8e3fd; border-right-color:var(--line); }
-html[data-theme="dark"] .case-nav a[aria-current] { background:#e8e3fd; color:#191738; }
-html[data-theme="dark"] .case-nav a:hover { background:#ffddf5; color:#191738; }
+html[data-theme="dark"] .case-nav a[aria-current] { background:#e8e3fd; color:#14131f; }
+html[data-theme="dark"] .case-nav a:hover { background:#ffddf5; color:#14131f; }
 
 /* Keep the inspector illustration contained within a full-width panel. */
 /* Crop the transparent top 140px of the 714 × 897 source without altering the artwork. */
@@ -410,7 +414,7 @@ html[data-theme="dark"] .pm8000-case .pm8000-inspector { background-color:#E8E3F
 @font-face { font-family:'Space Grotesk'; src:url('/fonts/SpaceGrotesk-Medium.ttf') format('truetype'); font-style:normal; font-weight:500; font-display:swap; }
 
 /* Dark footer palette from Figma. */
-.night .footer { background:#100f18; color:#fdfff4; }
+.night .footer { background:#0d0b1c; color:#fdfff4; }
 .night .footer-bottom { border-top-color:#50496b; }
 
 /* Header utility controls are ghost buttons in both themes. */
@@ -514,7 +518,7 @@ html[data-theme="dark"] .pm8000-case .pm8000-inspector { background-color:#E8E3F
 .footer-bottom nav { gap:32px; }
 .footer-bottom p { margin:0; }
 .footer-credit { display:block; }
-.portfolio.night .footer { background:#0a0822; }
+.portfolio.night .footer { background:#0d0b1c; }
 .portfolio.night .footer-bottom { border-color:#50496b; }
 .portfolio.night .footer-credit p + p { display:none; }
 /* Label row height = first line of the heading beside it, so their centres line up at every width. */
@@ -604,11 +608,11 @@ html[data-theme="dark"] .site-header .menu-toggle .icon { filter:brightness(0) i
 
 /* Case study switcher + footer, updated dimensions (Figma 441:2435, button states 788:11774 / 788:11781).
    Switcher halves: 48px padding, 56px arrows, 24px gap, Header 3 names.
-   States: light Pink 100 → hover Pink 200 → pressed #fbd3ef; dark #e9e3ff → hover #e0d8ff → pressed #d8cefd, Ballpoint ink in both modes. */
-.project-navigation { --switch-bg:#ffebf7; --switch-hover:#ffddf5; --switch-press:#fbd3ef; background:transparent; }
-.portfolio.night .project-navigation { --switch-bg:#e9e3ff; --switch-hover:#e0d8ff; --switch-press:#d8cefd; background:transparent; color:#1700c4; }
-/* Dark states (Figma 788:12276 / 788:12289) keep Ballpoint text and arrows. */
-.portfolio.night .project-navigation img { filter:none; }
+   States: light Pink 100 → hover Pink 200 → pressed #fbc8ec; dark #e9e3ff → hover #d3caf1 → pressed #beb1e7; text = Text/Button token. */
+.project-navigation { --switch-bg:#ffebf7; --switch-hover:#ffddf5; --switch-press:#fbc8ec; background:transparent; }
+.portfolio.night .project-navigation { --switch-bg:#e9e3ff; --switch-hover:#d3caf1; --switch-press:#beb1e7; background:transparent; color:#14131f; }
+/* Dark states use the Text/Button token (#14131f) for names and arrows (2026-12-02). */
+.portfolio.night .project-navigation img { filter:url('/assets/dark-button-ink.svg#ink'); }
 .project-navigation a { background:var(--switch-bg); transition:background-color .2s; }
 .project-navigation a:hover,.portfolio.night .project-navigation a:hover { background:var(--switch-hover); }
 .project-navigation a:active,.portfolio.night .project-navigation a:active { background:var(--switch-press); }
