@@ -93,3 +93,24 @@
 /* Dark mode homepage colours from Figma (798:15357): hero in #fdfff4, project chips in deep indigo. */
 html[data-theme="dark"] .hero-title, .portfolio.night .hero-title { color:#fdfff4; }
 html[data-theme="dark"] .home-chip, .portfolio.night .home-chip { color:#fdfff4; background:#090046; border-color:#2c009d; }
+
+/* Alternative hero (test): "Product designer ready to" + flashing words (components/splash-title.tsx). */
+.splash { --splash-fs:min(calc(var(--fs-h1) * 1.105), calc((100vw - 2 * var(--gutter)) / 9.6)); width:fit-content; max-width:100%; }
+.splash .splash-title, .splash-stage { font:400 var(--splash-fs)/.92 var(--display); letter-spacing:-.015em; }
+.splash .splash-title span { padding:0; margin:0; }
+.splash .splash-title .splash-line { display:block; white-space:normal; }
+.splash .splash-title :is(.splash-end, .splash-to, .splash-dot) { display:inline; white-space:pre; }
+.splash-end { position:relative; }
+.splash .splash-title .splash-dot { position:absolute; left:0; top:0; visibility:hidden; }
+/* Word line: room for two lines so long phrases can wrap without moving anything. */
+.splash-stage { position:relative; width:0; min-width:100%; min-height:calc(2 * .92em); margin-top:.08em; }
+.splash-word { display:block; font-style:italic; font-synthesis:none; visibility:hidden; text-wrap:balance; }
+.splash-word, .splash-to, .splash-dot, .splash-cta { -webkit-mask-size:12px 12px; mask-size:12px 12px; -webkit-mask-repeat:repeat; mask-repeat:repeat; }
+.splash-word.is-final { font-style:normal; }
+.splash-actions { position:absolute; left:0; top:calc(var(--splash-fs) * .92 + 32px); display:flex; align-items:center; gap:24px; font-size:16px; letter-spacing:0; }
+.splash-cta { visibility:hidden; min-height:48px; padding:8px 16px; font-size:var(--fs-button-l); }
+.splash-replay { padding:8px 0; border:0; background:none; color:var(--ink); opacity:.6; font:500 var(--fs-eyebrow)/1.4 var(--label); text-decoration:underline; cursor:pointer; }
+html[data-theme="dark"] .splash-stage, .portfolio.night .splash-stage { color:#fdfff4; }
+@media (max-width:700px) {
+ .splash { --splash-fs:min(60px, 15.4vw); width:100%; }
+}
