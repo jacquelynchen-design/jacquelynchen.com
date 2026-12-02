@@ -106,7 +106,7 @@ html[data-theme="dark"] .home-chip, .portfolio.night .home-chip { color:var(--in
 /* Word line: fixed height so words of any length (and font) never move line 1. */
 .splash-stage { position:relative; align-self:stretch; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px 40px; height:1.1em; color:var(--splash-word); }   /* fixed height: line 1 never moves while words change */
 .splash-word { display:block; white-space:nowrap; }
-.splash-word.splash-small { font-size:.8em; }   /* Homemade Apple runs large: 20% smaller (Jac) */
+.splash-word.splash-small { font-size:calc(80em / 88); }   /* Homemade Apple: 80px next to 88px (Figma 916:11774) */
 .splash-word.splash-big { font-size:1.15em; }    /* Adobe Caslon runs small: 15% bigger (Jac) */
 .splash-word, .splash-to, .splash-dot, .splash-cta { -webkit-mask-size:12px 12px; mask-size:12px 12px; -webkit-mask-repeat:repeat; mask-repeat:repeat; }
 /* Bottom row (Figma 917:11961, swapped by Jac): "Contact me" button-S + Replay ghost button, 16px apart, centred
@@ -125,9 +125,16 @@ html[data-theme="dark"] .splash .splash-cta, .portfolio.night .splash .splash-ct
 html[data-theme="dark"] .splash .splash-cta:hover, .portfolio.night .splash .splash-cta:hover { background-color:#d3caf1; }
 html[data-theme="dark"] .splash .splash-replay, .portfolio.night .splash .splash-replay { color:#e8e2ff; }
 @media (max-width:1100px) { .splash { --splash-fs:72px; } }
+/* Phone (Figma 919:12013–919:12363): hero 600px below the nav, 56px type, line 1 pinned near the top
+   (cap top 176px into the hero) so it never moves; words hang below it and may wrap. */
 @media (max-width:700px) {
- .splash { --splash-fs:min(48px, 12.3vw); gap:0; }
- .splash-stage { height:2.2em; align-content:center; }
- .splash-word { white-space:normal; text-wrap:balance; }
- .splash-foot { bottom:32px; }
+ .hero:has(.splash) { height:calc(600px + 68px); padding:68px 16px 0; align-items:flex-start; }
+ .splash { --splash-fs:min(56px, 14.36vw); padding-top:173px; }
+ .splash-stage { height:auto; align-items:flex-start; align-content:flex-start; }
+ .splash-word { white-space:normal; text-wrap:balance; max-width:100%; translate:none !important; }
+ .splash-word.splash-small { font-size:calc(48em / 56); }
+ .splash-word.splash-script { width:min-content; line-height:.8; }
+ .splash-foot { bottom:41px; }
+ .splash-replay { font-size:14px; }
 }
+

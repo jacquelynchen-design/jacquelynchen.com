@@ -21,7 +21,7 @@ const script = localFont({ src: '../app/fonts/DesMontilles-Regular.otf', weight:
 
 const WORDS: [string, string?][] = [
  ['untangle', `${apple.className} splash-small`], ['reframe'], ['make it sexy', instrument.className], ['pivot'], ['pivot back'],
- ['Access Random Memories', script.className], ['test the hunch'], ['go through the tickets'], ['find edge cases'],
+ ['Access Random Memories', `${script.className} splash-script`], ['test the hunch'], ['go through the tickets'], ['find edge cases'],
  ['deliver', `${caslon.className} splash-big`], ['start next monday'], ['ship it'],
 ];
 const STEP = 500;    // ms each word is on screen, transitions included
