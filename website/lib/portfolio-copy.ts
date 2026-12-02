@@ -2,7 +2,7 @@ export const resumeUrl = (language: 'en' | 'fr') => `/resume/JacquelynChen-resum
 export const copy = {
  en: {
   contact: 'Contact me', resume: 'Download my resumé', email: 'Email me', about: 'About me', work: 'Selected work', skip: 'Skip to content', navigation: 'Main navigation', mobileNavigation: 'Mobile navigation', openMenu: 'Open navigation', closeMenu: 'Close navigation', light: 'Switch to light appearance', dark: 'Switch to dark appearance', home: 'Jacquelyn Chen, home', contactResume: 'Contact and résumé',
-  intro: 'I’m Jacquelyn, a product designer based in Paris. I love tackling complex problems and crafting every step of the user’s journey, so the products I design feel effortless to use.',
+  intro: 'I’m Jacquelyn, a product designer based in Paris. 5 years of experience shipping B2B, SaaS, MaaS and really niche products.',
   capabilities: [
     [
       "5 years in visual design",
@@ -26,7 +26,7 @@ export const copy = {
  },
  fr: {
   contact: 'Me contacter', resume: 'Télécharger mon CV', email: 'Écrivez-moi', about: 'À propos', work: 'Mes projets', skip: 'Aller au contenu', navigation: 'Navigation principale', mobileNavigation: 'Navigation mobile', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', light: 'Passer au mode clair', dark: 'Passer au mode sombre', home: 'Jacquelyn Chen, accueil', contactResume: 'Contact et CV',
-  intro: 'Moi, c’est Jacquelyn, product designer à Paris. J’aime relever des défis complexes et soigner chaque étape du parcours, pour que les produits que je conçois soient tout simplement faciles à utiliser.',
+  intro: 'Moi, c’est Jacquelyn, product designer à Paris. 5 ans à livrer des produits B2B, SaaS, MaaS et d’autres vraiment très pointus.',
   capabilities: [
     [
       "5 ans en design graphique",

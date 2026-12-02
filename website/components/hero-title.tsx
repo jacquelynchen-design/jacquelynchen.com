@@ -13,10 +13,10 @@ import { useEffect, useRef } from 'react';
 // "into Clarity" stays static. Visitors who prefer reduced motion get the final state.
 
 // Hero palettes from Jac's Figma (frames 798:15363 light, 798:15357 dark), faint → strong.
-// Dark mode: #fdfff4 at 30 / 50 / 70 / 100% opacity, pre-blended onto the dark paper (#171622).
+// Dark mode: #fdfff4 at 30 / 50 / 70 / 100% opacity, pre-blended onto the dark paper (#14131f).
 const PALETTES = {
  light: { tones: ['#A2A6D9', '#747BCD', '#4A52C7', '#1400BD'], glyphOnStrong: '#fff' },
- dark: { tones: ['#5C5B61', '#8A8A8B', '#B8B8B2', '#FDFFF4'], glyphOnStrong: '#171622' },
+ dark: { tones: ['#5A5A5F', '#89898A', '#B7B8B4', '#FDFFF4'], glyphOnStrong: '#14131F' },
 };
 const GLYPHS = ' .:-+xzZ%X#';                                  // sparse → dense
 const FLIGHT = 480;     // ms for one piece to drift in
