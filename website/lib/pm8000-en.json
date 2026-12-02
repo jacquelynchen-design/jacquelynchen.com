@@ -11,11 +11,7 @@
   "roleTitle": "My role",
   "role": "UX research and design during early to mid-stage product development: user interviews, usability testing, interaction design, data visualisation and iPadOS interface design.",
   "teamTitle": "Team",
-  "team": [
-    "Sandra • Head of UX",
-    "Jacquelyn • research and design strategy — UX research and design",
-    "Andrew • programming."
-  ],
+  "team": ["Sandra: Head of UX", "Jacquelyn: Research and design strategy, UX research and design", "Andrew: Programming"],
   "challengeTitle": "A scan is only useful if an inspector can interpret it",
   "challenge": "Imagine an inspector assessing a part of a historic building suspected of structural damage. They scan on site, review the measurements and use the findings to prepare a report with recommended next steps.\n\nOur challenge was to make a technically dense dataset usable throughout that workflow. Inspectors needed to identify areas with low concrete cover, investigate questionable measurements and select relevant data for their reports. The interface also had to account for real surfaces, including obstacles that interrupt a scan.",
   "process": [
