@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { Homemade_Apple, Instrument_Serif, Libre_Caslon_Text, Nothing_You_Could_Do } from 'next/font/google';
+import { Homemade_Apple, Instrument_Serif } from 'next/font/google';
+import localFont from 'next/font/local';
 import { icon, usePortfolio } from '@/components/portfolio-shell';
 import { copy } from '@/lib/portfolio-copy';
 
@@ -10,16 +11,16 @@ import { copy } from '@/lib/portfolio-copy';
 // After "ship it", "to" dithers into a full stop and the word line becomes "Your move." with
 // the email button beside it. Reduced motion gets the final state straight away.
 
-// Figma fonts: Homemade Apple, Instrument Serif Italic, Des Montilles, Adobe Caslon Pro Italic.
-// Des Montilles and Adobe Caslon aren't free web fonts, so the closest free ones stand in.
+// Figma fonts: Homemade Apple, Instrument Serif Italic (Google Fonts), Des Montilles and
+// Adobe Caslon Pro Italic (files supplied by Jac, app/fonts).
 const apple = Homemade_Apple({ weight: '400', subsets: ['latin'], display: 'swap' });
 const instrument = Instrument_Serif({ weight: '400', style: 'italic', subsets: ['latin'], display: 'swap' });
-const caslon = Libre_Caslon_Text({ weight: '400', style: 'italic', subsets: ['latin'], display: 'swap' });
-const script = Nothing_You_Could_Do({ weight: '400', subsets: ['latin'], display: 'swap' });
+const caslon = localFont({ src: '../app/fonts/AdobeCaslonPro-Italic.otf', weight: '400', style: 'italic', display: 'swap' });
+const script = localFont({ src: '../app/fonts/DesMontilles-Regular.otf', weight: '400', display: 'swap' });
 
 const WORDS: [string, string?][] = [
  ['untangle', apple.className], ['reframe'], ['make it sexy', instrument.className], ['pivot'], ['pivot back'],
- ['Access Random Memories', `${script.className} splash-script`], ['test the hunch'], ['go through the tickets'], ['find edge cases'],
+ ['Access Random Memories', script.className], ['test the hunch'], ['go through the tickets'], ['find edge cases'],
  ['deliver', caslon.className], ['start next monday'], ['ship it'],
 ];
 const STEP = 1000;   // ms each word is on screen, transitions included

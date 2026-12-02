@@ -104,8 +104,6 @@ html[data-theme="dark"] .home-chip, .portfolio.night .home-chip { color:#fdfff4;
 /* Word line: fixed height so words of any length (and font) never move line 1. */
 .splash-stage { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px 40px; min-height:1.1em; color:var(--splash-word); }
 .splash-word { display:block; visibility:hidden; white-space:nowrap; }
-/* The stand-in script runs wider than Des Montilles; scaled to the Figma width (757px at 88px). */
-.splash-word.splash-script { font-size:.72em; }
 .splash-word, .splash-to, .splash-dot, .splash-cta { -webkit-mask-size:12px 12px; mask-size:12px 12px; -webkit-mask-repeat:repeat; mask-repeat:repeat; }
 /* Figma button-L: 64px tall, 24px sides, Space Grotesk 32px, 32px arrow. */
 .splash .splash-cta { display:none; visibility:hidden; height:64px; min-height:64px; padding:8px 24px; gap:8px; font:500 32px/1.4 var(--label); letter-spacing:0; }
