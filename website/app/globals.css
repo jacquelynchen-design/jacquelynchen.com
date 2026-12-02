@@ -103,10 +103,12 @@ html[data-theme="dark"] .portfolio-dialog .dialog-description,html[data-theme="d
 .case-study-cta:focus-visible { outline-offset:-6px; }
 html[data-theme="dark"] .case-study-cta img { filter:url('/assets/dark-button-ink.svg#ink'); }
 @media(max-width:700px) { .case-study-cta { padding-block:32px; gap:16px; } .case-study-cta img { width:56px; height:56px; } }
-.case-nav { position:sticky; top:70px; z-index:9; display:flex; width:100%; overflow-x:auto; background:var(--paper); border-bottom:1px solid var(--line); scrollbar-width:none; }
-.case-nav a { display:flex; justify-content:center; align-items:center; flex:1 0 auto; min-height:53px; padding:14px 24px; border-right:1px solid var(--line); font:500 16px/1.4 var(--label); white-space:nowrap; }
-.case-nav a[aria-current] { background:var(--ink); color:var(--paper); }
-.case-nav a:hover:not([aria-current]) { background:var(--pink); }
+.case-nav { --tab-w:244px; --tab-h:44px; --tab-fs:16px; --tab-pad:24px; position:sticky; top:70px; z-index:9; display:flex; width:100%; overflow-x:auto; background:var(--paper); scrollbar-width:none; transition:top .35s cubic-bezier(.22,1,.36,1), height .35s cubic-bezier(.22,1,.36,1), margin-bottom .35s cubic-bezier(.22,1,.36,1); }
+/* Figma "casestudy_anchor" (340:452 light, 441:2470 dark): 44px tabs, all the same width (wide enough for the longest label). */
+.case-nav a { display:flex; justify-content:center; align-items:center; flex:1 0 var(--tab-w); min-width:0; height:var(--tab-h); padding:0 var(--tab-pad); border-right:1px solid #dfe0d3; border-bottom:1px solid #dfe0d3; font:500 var(--tab-fs)/1.4 var(--label); color:var(--ink); white-space:nowrap; transition:height .35s cubic-bezier(.22,1,.36,1), font-size .35s cubic-bezier(.22,1,.36,1), background-color .2s; }
+.case-nav a:last-child { border-right:0; }
+.case-nav a[aria-current] { background:#1700c4; color:#fdfff4; }
+.case-nav a:hover:not([aria-current]) { background:#ffebf7; }
 .case-section { display:grid; grid-template-columns:197px minmax(0,886px) minmax(0,1fr); gap:32px; padding:64px 48px; max-width:1440px; margin:auto; scroll-margin-top:140px; }
 
 .case-section-label { padding-left:40px; margin:0; font:500 16px/1.4 var(--label); }
@@ -149,7 +151,7 @@ html[data-theme="dark"] .case-study-cta img { filter:url('/assets/dark-button-in
 html[data-theme=dark] .gallery-selected,html[data-theme=dark] .gallery-thumbnail { background:#35304d; color:var(--ink); }
 html[data-theme=dark] .gallery-close img { filter:brightness(0) invert(1); }
 @media(max-width:1100px) { .case-section { grid-template-columns:140px minmax(0,1fr); padding-inline:32px; gap:24px; } .case-section-label { padding-left:0; } .persona-grid { grid-template-columns:180px minmax(0,1fr); } .persona { padding:24px; } .case-content h2,.case-content .case-lead { font-size:36px; } }
-@media(max-width:700px) { .case-nav { top:68px; } .case-nav a { flex:0 0 auto; min-width:142px; font-size:14px; padding-inline:20px; } .case-section { grid-template-columns:minmax(0,1fr); padding:40px 20px; gap:20px; scroll-margin-top:132px; }  .case-section-label { font-size:14px; } .case-content,.case-block { gap:24px; } .case-content h1 { font-size:32px; } .case-content h2,.case-content .case-lead { font-size:32px; } .case-content p { font-size:16px; line-height:1.5; } .case-process { gap:48px; } .persona { padding:24px 20px; } .case-content .persona h2 { font:700 16px/1.5 var(--body); } .persona-grid { grid-template-columns:1fr; } .persona-image { width:100%; min-height:200px; } .persona-details p { font-size:14px; } .persona-details blockquote { font-size:14px; } .case-content .case-note { font-size:12px; } .case-visual { font-size:16px; } .gallery-preview { font-size:18px; } .takeaway-list h3 { font-size:16px; } .maps-gallery-dialog { inset:40px 0 0; margin:0; width:100%; max-width:100%; height:calc(100dvh - 40px); padding:20px 20px max(20px,env(safe-area-inset-bottom)); border-radius:24px 24px 0 0; gap:8px; } .gallery-body { padding:0; } .gallery-selected { height:auto; aspect-ratio:886/462; } .gallery-thumbnails { justify-content:flex-start; } }
+@media(max-width:700px) { .case-nav { top:68px; --tab-w:204px; --tab-fs:14px; --tab-pad:16px; } .case-section { grid-template-columns:minmax(0,1fr); padding:40px 20px; gap:20px; scroll-margin-top:132px; }  .case-section-label { font-size:14px; } .case-content,.case-block { gap:24px; } .case-content h1 { font-size:32px; } .case-content h2,.case-content .case-lead { font-size:32px; } .case-content p { font-size:16px; line-height:1.5; } .case-process { gap:48px; } .persona { padding:24px 20px; } .case-content .persona h2 { font:700 16px/1.5 var(--body); } .persona-grid { grid-template-columns:1fr; } .persona-image { width:100%; min-height:200px; } .persona-details p { font-size:14px; } .persona-details blockquote { font-size:14px; } .case-content .case-note { font-size:12px; } .case-visual { font-size:16px; } .gallery-preview { font-size:18px; } .takeaway-list h3 { font-size:16px; } .maps-gallery-dialog { inset:40px 0 0; margin:0; width:100%; max-width:100%; height:calc(100dvh - 40px); padding:20px 20px max(20px,env(safe-area-inset-bottom)); border-radius:24px 24px 0 0; gap:8px; } .gallery-body { padding:0; } .gallery-selected { height:auto; aspect-ratio:886/462; } .gallery-thumbnails { justify-content:flex-start; } }
 
 .mobile-nav { display:none; }
 @media(max-width:800px) { .mobile-nav { display:block; } }
@@ -356,10 +358,10 @@ html :is(.portfolio, .maps-gallery-dialog) :is(.case-visual, .gallery-preview, .
 html :is(.portfolio, .maps-gallery-dialog) :is(.case-visual, .gallery-preview, .gallery-thumbnail, .gallery-selected, .gallery-image, .persona-image):hover { background:transparent; }
 
 /* Case-study anchor states from Figma, dark mode. */
-html[data-theme="dark"] .case-nav { background:var(--paper); border-bottom-color:var(--line); }
-html[data-theme="dark"] .case-nav a { background:var(--paper); color:#e8e3fd; border-right-color:var(--line); }
+html[data-theme="dark"] .case-nav { background:var(--paper); }
+html[data-theme="dark"] .case-nav a { background:var(--paper); color:#e8e3fd; border-color:#51486d; }
 html[data-theme="dark"] .case-nav a[aria-current] { background:#e8e3fd; color:#14131f; }
-html[data-theme="dark"] .case-nav a:hover { background:#ffddf5; color:#14131f; }
+html[data-theme="dark"] .case-nav a:hover:not([aria-current]) { background:#ffddf5; color:#14131f; }
 
 /* Keep the inspector illustration contained within a full-width panel. */
 /* Crop the transparent top 140px of the 714 × 897 source without altering the artwork. */
@@ -599,12 +601,14 @@ html[data-theme="dark"] .site-header .menu-toggle .icon { filter:brightness(0) i
    shift the scroll position and flip the nav back. A matching bottom margin keeps its flow height at 70px. */
 .case-site .site-header { margin-bottom:0; transition:height .35s cubic-bezier(.22,1,.36,1), margin-bottom .35s cubic-bezier(.22,1,.36,1), padding .35s cubic-bezier(.22,1,.36,1), border-bottom-width .35s; }
 .case-site .site-header.is-scrolled:not(.menu-is-open) { margin-bottom:17px; }
-.case-nav { transition:top .35s cubic-bezier(.22,1,.36,1); }
 .portfolio:has(.site-header.is-scrolled:not(.menu-is-open)) .case-nav { top:53px; }
+/* The tabs shrink with the nav bar (x0.75). The sticky bar stays in flow, so a matching margin keeps its flow height and the scroll position steady. */
+.portfolio:has(.site-header.is-scrolled:not(.menu-is-open)) .case-nav { --tab-h:33px; --tab-fs:12px; margin-bottom:11px; }
+@media(max-width:700px) { .portfolio:has(.site-header.is-scrolled:not(.menu-is-open)) .case-nav { --tab-fs:11px; } }
 @media (max-width:700px) and (prefers-reduced-motion:no-preference) {
  .portfolio:has(.site-header.is-scrolled:not(.menu-is-open)) .home-capability { top:calc(53px + 24px + var(--i) * 64px); }
 }
-@media (prefers-reduced-motion:reduce) { .site-header,.site-header .brand,.site-header .desktop-nav,.site-header .header-tools,.case-nav { transition:none; } }
+@media (prefers-reduced-motion:reduce) { .site-header,.site-header .brand,.site-header .desktop-nav,.site-header .header-tools,.case-nav,.case-nav a { transition:none; } }
 
 /* Case study switcher + footer, updated dimensions (Figma 441:2435, button states 788:11774 / 788:11781).
    Switcher halves: 48px padding, 56px arrows, 24px gap, Header 3 names.
