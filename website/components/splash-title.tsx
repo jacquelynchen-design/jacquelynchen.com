@@ -22,7 +22,7 @@ const script = localFont({ src: '../app/fonts/DesMontilles-Regular.otf', weight:
 const WORDS: [string, string?][] = [
  ['untangle', `${apple.className} splash-small`], ['reframe'], ['make it sexy', instrument.className], ['pivot'], ['pivot back'],
  ['Access Random Memories', script.className], ['test the hunch'], ['go through the tickets'], ['find edge cases'],
- ['deliver', caslon.className], ['start next monday'], ['ship it'],
+ ['deliver', `${caslon.className} splash-big`], ['start next monday'], ['ship it'],
 ];
 const STEP = 500;    // ms each word is on screen, transitions included
 const FADE = 90;     // ms for a dither out (and again for the dither in)
@@ -58,6 +58,22 @@ const dither = (el: HTMLElement, dir: 1 | -1, ms: number, alive: () => boolean) 
  requestAnimationFrame(tick);
 });
 
+// Every typeface sits differently in its line box, so put each word's lowercase body (x-height)
+// on the same centre line as New Spirit's. Offset of the x-height middle from the box centre:
+// baseline sits at (ascent - descent) / 2 below centre, the x-height middle xh / 2 above that.
+const canvas = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null;
+const bodyMid = (el: HTMLElement) => {
+ if (!canvas) return 0;
+ const cs = getComputedStyle(el);
+ canvas.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+ const m = canvas.measureText('x'), f = canvas.measureText('Hxg');
+ return (f.fontBoundingBoxAscent - f.fontBoundingBoxDescent) / 2 - m.actualBoundingBoxAscent / 2;
+};
+const centreWord = (el: HTMLElement, ref: HTMLElement) => {
+ el.style.translate = '';
+ const shift = bodyMid(ref) - bodyMid(el);
+ el.style.translate = Math.abs(shift) > .5 ? `0 ${shift.toFixed(1)}px` : '';
+};
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 const whenVisible = () => new Promise<void>(resolve => {
  if (document.visibilityState === 'visible') return resolve();
@@ -91,14 +107,21 @@ export function SplashTitle() {
   const word = wordRef.current, to = toRef.current, dot = dotRef.current, cta = ctaRef.current, line = lineRef.current, stage = stageRef.current, splash = splashRef.current;
   if (!word || !to || !dot || !cta || !line || !stage || !splash) return;
   let alive = true;
-  const showFinal = () => { word.textContent = 'Your move.'; word.className = 'splash-word is-final'; cta.style.display = 'inline-flex'; to.style.display = 'none'; dot.style.display = 'inline'; };
+  const showFinal = () => { word.textContent = 'Your move.'; word.className = 'splash-word is-final'; word.style.translate = ''; cta.style.display = 'inline-flex'; to.style.display = 'none'; dot.style.display = 'inline'; };
   splash.querySelectorAll('.splash-ghost').forEach(n => n.remove());
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { showFinal(); setDone(true); return; }
 
   setDone(false); word.textContent = ''; word.className = 'splash-word'; to.style.display = ''; dot.style.display = ''; cta.style.display = '';
   [word, to, dot, cta].forEach(el => setMask(el, 16));
   (async () => {
-   await whenVisible(); await document.fonts?.ready; await wait(LEAD);
+   await whenVisible();
+   // Load every word's typeface up front, so swaps never flash a fallback or measure the wrong font.
+   await Promise.all(WORDS.map(([text, cls]) => {
+    const probe = document.createElement('span'); probe.className = `splash-word ${cls ?? ''}`; stage.append(probe);
+    const cs = getComputedStyle(probe), font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; probe.remove();
+    return document.fonts.load(font, text).catch(() => undefined);
+   }));
+   await document.fonts?.ready; await wait(LEAD);
    const isAlive = () => alive;
    for (let i = 0; i < WORDS.length && alive; i++) {
     const t0 = performance.now();
@@ -106,6 +129,7 @@ export function SplashTitle() {
     if (!alive) return;
     word.textContent = WORDS[i][0];
     word.className = `splash-word ${WORDS[i][1] ?? ''}`;
+    centreWord(word, line);
     await dither(word, 1, FADE, isAlive);
     await wait(Math.max(0, STEP - (performance.now() - t0)));
    }
