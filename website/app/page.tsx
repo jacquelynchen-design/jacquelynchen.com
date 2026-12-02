@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { IntroCards } from '@/components/intro-cards';
-import { HeroTitle } from '@/components/hero-title';
+import { SplashTitle } from '@/components/splash-title';
 import { ThumbLoop, type ThumbLoopSpec } from '@/components/thumb-loop';
 import { copy } from '@/lib/portfolio-copy';
 import { usePortfolio, icon } from '@/components/portfolio-shell';
@@ -46,7 +46,7 @@ export default function Home(){
  const {language}=usePortfolio(); const text=copy[language]; const fr=language==='fr'?1:0;
  return (
  <main id="main" className="home">
-  <section className="hero" id="top" aria-labelledby="hero-title"><HeroTitle /></section>
+  <section className="hero" id="top" aria-labelledby="hero-title"><SplashTitle /></section>
   <section className="home-intro" id="about" aria-label={text.about}>
    <p className="intro">{text.intro}</p>
    <div className="home-work" id="work" aria-label={text.work} role="list">
