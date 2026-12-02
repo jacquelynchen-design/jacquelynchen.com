@@ -99,16 +99,20 @@ html[data-theme="dark"] .home-chip, .portfolio.night .home-chip { color:#fdfff4;
 .splash .splash-title, .splash-stage { font:400 var(--splash-fs)/1.1 var(--display); letter-spacing:0; }
 .splash .splash-title span { padding:0; margin:0; }
 .splash .splash-title .splash-line { display:block; white-space:normal; }
-.splash .splash-title :is(.splash-to, .splash-dot) { display:inline; white-space:pre; }
-.splash .splash-title .splash-dot { display:none; visibility:hidden; }
+.splash .splash-title .splash-line { position:relative; }
+.splash .splash-title .splash-w { display:inline-block; }
+.splash .splash-title .splash-to { display:inline-block; white-space:pre; }
+.splash .splash-title .splash-dot { display:none; }
 /* Word line: fixed height so words of any length (and font) never move line 1. */
-.splash-stage { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px 40px; min-height:1.1em; color:var(--splash-word); }
-.splash-word { display:block; visibility:hidden; white-space:nowrap; }
-.splash-word, .splash-to, .splash-dot, .splash-cta { -webkit-mask-size:12px 12px; mask-size:12px 12px; -webkit-mask-repeat:repeat; mask-repeat:repeat; }
+.splash-stage { position:relative; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px 40px; min-height:1.1em; color:var(--splash-word); }
+.splash-word { display:block; white-space:nowrap; }
 /* Figma button-L: 64px tall, 24px sides, Space Grotesk 32px, 32px arrow. */
-.splash .splash-cta { display:none; visibility:hidden; height:64px; min-height:64px; padding:8px 24px; gap:8px; font:500 32px/1.4 var(--label); letter-spacing:0; }
+.splash .splash-cta { display:none; height:64px; min-height:64px; padding:8px 24px; gap:8px; font:500 32px/1.4 var(--label); letter-spacing:0; }
 .splash .splash-cta .icon { width:32px; height:32px; }
-.splash-replay { position:absolute; top:100%; margin-top:24px; color:var(--ink); opacity:.6; font:500 var(--fs-eyebrow)/1.4 var(--label); text-decoration:underline; }
+/* Replay: Figma ghost-button 916:11935, centred 28px under the final lines. */
+.splash-replay { position:absolute; top:100%; left:50%; translate:-50% 0; margin-top:28px; display:inline-flex; align-items:center; gap:4px; padding:8px; border-radius:8px; color:var(--ink); font:500 var(--fs-eyebrow)/1.4 var(--label); text-decoration:none; transition:background .2s; animation:splash-in .4s cubic-bezier(.22,1,.36,1); }
+.splash-replay:hover { background:color-mix(in srgb,var(--ink) 8%,transparent); }
+@keyframes splash-in { from { opacity:0; } }
 /* Dark mode (Figma 916:11856): line 1 #e8e2ff, words #fdfff4, button #e9e3ff with #14131f text. */
 html[data-theme="dark"] .splash, .portfolio.night .splash { --splash-word:#fdfff4; }
 html[data-theme="dark"] .splash .splash-title, .portfolio.night .splash .splash-title { color:#e8e2ff; }
