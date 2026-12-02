@@ -94,23 +94,29 @@
 html[data-theme="dark"] .hero-title, .portfolio.night .hero-title { color:#fdfff4; }
 html[data-theme="dark"] .home-chip, .portfolio.night .home-chip { color:#fdfff4; background:#090046; border-color:#2c009d; }
 
-/* Alternative hero (test): "Product designer ready to" + flashing words (components/splash-title.tsx). */
-.splash { --splash-fs:min(calc(var(--fs-h1) * 1.105), calc((100vw - 2 * var(--gutter)) / 9.6)); width:fit-content; max-width:100%; }
-.splash .splash-title, .splash-stage { font:400 var(--splash-fs)/.92 var(--display); letter-spacing:-.015em; }
+/* Alternative hero (test): "Product designer ready to" + flashing words (components/splash-title.tsx, Figma 916:11851). */
+.splash { --splash-fs:88px; --splash-word:#282825; position:relative; display:flex; flex-direction:column; align-items:center; gap:40px; width:100%; text-align:center; }
+.splash .splash-title, .splash-stage { font:400 var(--splash-fs)/1.1 var(--display); letter-spacing:0; }
 .splash .splash-title span { padding:0; margin:0; }
 .splash .splash-title .splash-line { display:block; white-space:normal; }
-.splash .splash-title :is(.splash-end, .splash-to, .splash-dot) { display:inline; white-space:pre; }
-.splash-end { position:relative; }
-.splash .splash-title .splash-dot { position:absolute; left:0; top:0; visibility:hidden; }
-/* Word line: room for two lines so long phrases can wrap without moving anything. */
-.splash-stage { position:relative; width:0; min-width:100%; min-height:calc(2 * .92em); margin-top:.08em; }
-.splash-word { display:block; font-style:italic; font-synthesis:none; visibility:hidden; text-wrap:balance; }
+.splash .splash-title :is(.splash-to, .splash-dot) { display:inline; white-space:pre; }
+.splash .splash-title .splash-dot { display:none; visibility:hidden; }
+/* Word line: fixed height so words of any length (and font) never move line 1. */
+.splash-stage { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px 40px; min-height:1.1em; color:var(--splash-word); }
+.splash-word { display:block; visibility:hidden; white-space:nowrap; }
+/* The stand-in script runs wider than Des Montilles; scaled to the Figma width (757px at 88px). */
+.splash-word.splash-script { font-size:.72em; }
 .splash-word, .splash-to, .splash-dot, .splash-cta { -webkit-mask-size:12px 12px; mask-size:12px 12px; -webkit-mask-repeat:repeat; mask-repeat:repeat; }
-.splash-word.is-final { font-style:normal; }
-.splash-actions { position:absolute; left:0; top:calc(var(--splash-fs) * .92 + 32px); display:flex; align-items:center; gap:24px; font-size:16px; letter-spacing:0; }
-.splash-cta { visibility:hidden; min-height:48px; padding:8px 16px; font-size:var(--fs-button-l); }
-.splash-replay { padding:8px 0; border:0; background:none; color:var(--ink); opacity:.6; font:500 var(--fs-eyebrow)/1.4 var(--label); text-decoration:underline; cursor:pointer; }
-html[data-theme="dark"] .splash-stage, .portfolio.night .splash-stage { color:#fdfff4; }
+/* Figma button-L: 64px tall, 24px sides, Space Grotesk 32px, 32px arrow. */
+.splash .splash-cta { display:none; visibility:hidden; height:64px; min-height:64px; padding:8px 24px; gap:8px; font:500 32px/1.4 var(--label); letter-spacing:0; }
+.splash .splash-cta .icon { width:32px; height:32px; }
+.splash-replay { position:absolute; top:100%; margin-top:24px; color:var(--ink); opacity:.6; font:500 var(--fs-eyebrow)/1.4 var(--label); text-decoration:underline; }
+html[data-theme="dark"] .splash, .portfolio.night .splash { --splash-word:#fdfff4; }
+@media (max-width:1100px) { .splash { --splash-fs:72px; } }
 @media (max-width:700px) {
- .splash { --splash-fs:min(60px, 15.4vw); width:100%; }
+ .splash { --splash-fs:min(48px, 12.3vw); gap:24px; }
+ .splash-stage { min-height:calc(1.1em + 64px); align-content:center; }
+ .splash-word { white-space:normal; text-wrap:balance; }
+ .splash .splash-cta { height:48px; min-height:48px; padding:8px 16px; font-size:20px; }
+ .splash .splash-cta .icon { width:24px; height:24px; }
 }
