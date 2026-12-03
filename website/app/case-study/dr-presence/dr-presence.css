@@ -95,3 +95,19 @@ html[data-theme="dark"] .dr-gallery-dialog .gallery-close img { filter:brightnes
  .dr-presence-case .dr-conclusion { padding-bottom:64px; }
  .dr-gallery-dialog { padding:20px; }
 }
+/* Personas (Figma 949:15023 / 949:15048): photo left, quote + labelled lines right, context below. */
+.dr-presence-case .dr-persona { padding:24px; gap:24px; }
+.dr-presence-case .dr-persona h3 { font:700 18px/1.5 var(--body); }
+.dr-presence-case .dr-persona .persona-grid { grid-template-columns:200px minmax(0,1fr); }
+.dr-persona-photo img { display:block; width:100%; height:auto; border-radius:8px; }
+.dr-presence-case .dr-persona .persona-details { gap:24px; }
+.dr-presence-case .dr-persona .persona-details p { font-size:16px; line-height:1.4; }
+.dr-presence-case .dr-persona .persona-details blockquote { color:var(--muted); font:700 16px/1.4 var(--label); }
+@media(max-width:700px) {
+ .dr-presence-case .dr-persona { padding:24px 20px; }
+ .dr-presence-case .dr-persona h3 { font-size:16px; }
+ .dr-presence-case .dr-persona .persona-grid { grid-template-columns:minmax(0,1fr); }
+ .dr-persona-photo { width:min(200px,100%); }
+ .dr-presence-case .dr-persona .persona-details { gap:16px; }
+ .dr-presence-case .dr-persona .persona-details p,.dr-presence-case .dr-persona .persona-details blockquote { font-size:14px; }
+}
