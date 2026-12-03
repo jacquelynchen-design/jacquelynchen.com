@@ -13,6 +13,7 @@ const sections = ['overview', 'audit', 'research', 'design', 'conclusion'] as co
 const assets = '/assets/dr-presence/';
 const visualSources = ['dashboard.png', 'patient-context.png', 'weekly-review.png', 'review-history.png'];
 const dashboardSources = ['dashboard-incoming.png', 'dashboard-waiting.png', 'dashboard-completed.png'];
+const personaHeights: Record<string, number> = { derek: 408, pauline: 364 };
 const flowIcons = ['phone.svg', 'readings.svg', 'review.svg', 'phone.svg'];
 const bold = (text: string) => text.split('**').map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : part);
 
@@ -99,7 +100,7 @@ export default function DrPresenceCaseStudy() {
     <h2 id="dr-research-title">{t.researchTitle}</h2>
     <p>{t.research}</p>
     <div className="dr-affinity-map"><img src={assets + 'affinity-mapping-lower.gif'} width={600} height={561} alt={t.affinityAlt} loading="lazy" decoding="async" /></div>
-    <div className="dr-block"><h3>{t.directionTitle}</h3><ul>{t.direction.map(item => <li key={item}>{item}</li>)}</ul></div>
+    <div className="dr-block"><h3>{t.findingsTitle}</h3><ul>{t.findings.map(item => <li key={item}>{item}</li>)}</ul></div>
     <div className="dr-block"><h3>{t.workflowTitle}</h3><p>{t.workflow}</p></div>
     <ol className="dr-flow">{t.flow.map((text, index) => <Fragment key={index}>{index > 0 && <li className="dr-flow-arrow" aria-hidden="true"><img src={assets + 'flow-arrow.svg'} alt="" /></li>}<li className="dr-flow-step"><img src={assets + flowIcons[index]} width={24} height={24} alt="" aria-hidden="true" /><span>{text}</span></li></Fragment>)}</ol>
    </div>
@@ -108,7 +109,13 @@ export default function DrPresenceCaseStudy() {
   <section id="design" className="case-section" aria-labelledby="dr-design-title" tabIndex={-1}>
    <p className="case-section-label">{sectionLabel(3)}</p>
    <div className="case-content dr-content-stack">
-    <div className="dr-block dr-scenario"><h2 id="dr-design-title">{t.designTitle}</h2><p>{t.design}</p></div>
+    <div className="dr-block dr-scenario"><h2 id="dr-design-title">{t.designTitle}</h2><p>{t.design}</p>
+     {t.personas.map(persona => <aside key={persona.id} className="persona dr-persona" aria-labelledby={`dr-persona-${persona.id}`}>
+      <h3 id={`dr-persona-${persona.id}`}>{persona.name}</h3>
+      <div className="persona-grid"><div className="dr-persona-photo"><img src={`${assets}${persona.id}.jpg`} width={400} height={personaHeights[persona.id]} alt={persona.alt} loading="lazy" decoding="async" /></div><div className="persona-details"><blockquote>{persona.quote}</blockquote>{persona.details.map(detail => { const [label, ...rest] = detail.split(/[ \u00a0]:\s/); return <p key={label}><strong>{label}</strong>{language === 'fr' ? '\u00a0: ' : ' : '}{rest.join(' : ')}</p>; })}</div></div>
+      <p>{persona.description}</p>
+     </aside>)}
+    </div>
     {block('familiar')}
     {figure(0)}
     {block('context')}
