@@ -776,3 +776,17 @@ body:has(.image-gallery-dialog) [data-slot=dialog-overlay] { background:transpar
 .scoot-case .conclusion-link { margin:0; font-size:var(--fs-body-l); line-height:var(--lh-body); }
 @media(max-width:1100px) { .scoot-case .case-content { gap:48px; } .scoot-case .scoot-research .case-content,.scoot-case .case-block { gap:24px; } .scoot-case .scoot-persona { padding:24px; } }
 @media(max-width:700px) { .scoot-case .case-content { gap:40px; } .scoot-figure { padding:12px; gap:12px; } .scoot-gallery { gap:8px; } }
+
+/* Print / "Save as PDF": one continuous read with no sticky chrome, interactive controls or animations. */
+@page { margin:0; }
+@media print {
+ html, body { background:var(--paper)!important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+ *,*::before,*::after { animation:none!important; transition:none!important; }
+ .skip-link, .header-tools, .desktop-nav, .mobile-nav, .case-nav, .project-navigation, .footer-arrow, .image-gallery-dialog, .maps-gallery-dialog, .splash-replay { display:none!important; }
+ video::-webkit-media-controls { display:none!important; }
+ .site-header, .case-site .site-header { position:static!important; border-bottom:0; }
+ .case-stack > .case-section, .case-stack > .case-section > .case-section-label, .home-capability { position:static!important; }
+ figure, img, video, .scoot-persona, .persona, .home-project, .home-capability, .capability, .project-details { break-inside:avoid; }
+ h1, h2, h3 { break-after:avoid; }
+ a { text-decoration:none; }
+}
