@@ -42,7 +42,7 @@ const en = {
   'Support visits, don’t replace them: 7/15 of the patient/caregiver group wanted remote monitoring, but 6/15 emphasised the value of face-to-face consultations. The app had to fit around scheduled follow-ups with their usual doctor, not stand in for them',
  ],
  workflowTitle: 'Work with the existing care workflow',
- workflow: 'We clarified the handoff between the patient app, doctor app and a phone call: patients and doctors communicate mainly via calls, but the data transmissions happened from the patient app to the doctor app. The product supported remote follow up visits to ensure clarity and track patterns on the patients’ health data.',
+ workflow: 'We clarified the handoff between the patient app, doctor app and a phone call : patients and doctors communicate mainly via calls, but the data transmissions happened from the patient app to the doctor app. The product supported remote follow up visits to ensure clarity and track patterns on the patients’ health data.',
  flow: [
   'Patient phones the GP for the scheduled review',
   'Patient shares home readings through the app',
