@@ -385,15 +385,8 @@ html[data-theme="dark"] .pm8000-case .pm8000-inspector { background-color:#E8E3F
  html[data-theme="dark"] .practice .capability::before { background:transparent; box-shadow:inset 0 1px 1px rgba(233,227,255,.15); }
 }
 
-/* Each case-study section finishes scrolling before the next covers it. */
-@media(prefers-reduced-motion:no-preference) {
- .case-stack > .case-section { align-content:start; position:sticky; top:var(--section-stick-top,0); min-height:0; background:var(--paper); border-top:0; border-radius:0; box-shadow:none; scroll-margin-top:var(--section-nav-bottom,124px); }
- .case-stack > .case-section:nth-of-type(1) { z-index:1; }
- .case-stack > .case-section:nth-of-type(2) { z-index:2; }
- .case-stack > .case-section:nth-of-type(3) { z-index:3; }
- .case-stack > .case-section:nth-of-type(4) { z-index:4; }
- .case-stack > .case-section:nth-of-type(5) { z-index:5; }
-}
+/* Case-study sections scroll in normal document flow. */
+.case-stack > .case-section { align-content:start; position:relative; top:auto; min-height:0; background:var(--paper); border-top:0; border-radius:0; box-shadow:none; scroll-margin-top:var(--section-nav-bottom,124px); }
 
 /* Keep the left-hand label alongside long case-study sections. */
 @media(min-width:701px) {
@@ -472,14 +465,7 @@ html[data-theme="dark"] .pm8000-case .pm8000-inspector { background-color:#E8E3F
  .project:hover .project-art > :is(img,div),.project:focus-within .project-art > :is(img,div) { transform:none; }
 }
 
-/* Final cards fit their content; closing banners stay above the stack. */
-.case-stack > .case-section:last-of-type { min-height:0; }
-
-
 .case-nav::-webkit-scrollbar { display:none; }
-
-/* The final card scrolls onward with the CTA and footer. */
-.case-stack > .case-section:last-of-type { position:relative; top:auto; }
 
 /* Project navigation follows the conclusion in normal document flow. */
 .project-navigation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); background:#ffebf7; color:#1700c4; }
